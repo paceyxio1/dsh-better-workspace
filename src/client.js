@@ -9021,7 +9021,12 @@ window.__ModuleLoader__.load({
       if (normalizedQuery) {
         for (const w of searchCandidates) {
           const sessions = sessionsOf(w)
-          const wsHit = w.leaf.toLowerCase().includes(normalizedQuery) || w.title.toLowerCase().includes(normalizedQuery)
+          // v0.38.1: the workspace alias matches as well — against the WRAPPED
+          // form so queries with or without the 【】 brackets both hit.
+          const alias = wsAliasOf(w.workspaceId)
+          const wsHit = (alias !== '' && ('【' + alias + '】').toLowerCase().includes(normalizedQuery))
+            || w.leaf.toLowerCase().includes(normalizedQuery)
+            || w.title.toLowerCase().includes(normalizedQuery)
           if (wsHit || sessions.some((s) => s.title.toLowerCase().includes(normalizedQuery))) {
             searched.push({ workspace: w })
           }
