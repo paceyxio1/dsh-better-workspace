@@ -80,6 +80,7 @@ window.__ModuleLoader__.load({
       'status.subagents': '{n} 个子任务运行中',
       'schedule.active': '有活动定时任务',
       'menu.rename': '重命名',
+      'menu.wsAlias': '设置简称…',
       'menu.delete': '删除',
       'menu.revealInExplorer': '在资源管理器中打开',
       'menu.fork': '分叉',
@@ -211,6 +212,8 @@ window.__ModuleLoader__.load({
       'close': '关闭',
       'ws.rename.title': '重命名工作区',
       'ws.rename.hint': '名称中的 / 即层级分组,例如 web/前端',
+      'ws.alias.title': '设置项目简称',
+      'ws.alias.hint': '简称显示在名称前面并自动加【】,留空即清除',
       'ws.delete.title': '删除工作区',
       'ws.delete.body': '仅移除工作区登记,目录和会话记录都会保留。确定删除「{name}」?',
       'folder.rename.title': '重命名分组',
@@ -269,6 +272,7 @@ window.__ModuleLoader__.load({
       'status.subagents': '{n} subagent(s) running',
       'schedule.active': 'Has active scheduled task',
       'menu.rename': 'Rename',
+      'menu.wsAlias': 'Set alias…',
       'menu.delete': 'Delete',
       'menu.revealInExplorer': 'Show in Explorer',
       'menu.fork': 'Fork',
@@ -400,6 +404,8 @@ window.__ModuleLoader__.load({
       'close': 'Close',
       'ws.rename.title': 'Rename workspace',
       'ws.rename.hint': 'Use / inside the name to nest, e.g. web/frontend',
+      'ws.alias.title': 'Set workspace alias',
+      'ws.alias.hint': 'The alias shows before the name wrapped in 【】; leave empty to clear',
       'ws.delete.title': 'Delete workspace',
       'ws.delete.body': 'Only the workspace registration is removed; the directory and session logs remain. Delete "{name}"?',
       'folder.rename.title': 'Rename folder',
@@ -466,6 +472,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} من الوكلاء الفرعيين قيد التشغيل',
         'schedule.active': 'توجد مهمة مجدولة نشطة',
         'menu.rename': 'إعادة التسمية',
+        'menu.wsAlias': 'تعيين اسم مختصر…',
         'menu.delete': 'حذف',
         'menu.revealInExplorer': 'فتح في مستكشف الملفات',
         'menu.fork': 'تفريع',
@@ -597,6 +604,8 @@ window.__ModuleLoader__.load({
         'close': 'إغلاق',
         'ws.rename.title': 'إعادة تسمية مساحة العمل',
         'ws.rename.hint': 'الشرطة المائلة / في الاسم تصنع مستوى المجموعة، مثل web/frontend',
+        'ws.alias.title': 'تعيين الاسم المختصر لمساحة العمل',
+        'ws.alias.hint': 'يظهر الاسم المختصر قبل الاسم بين 【】؛ اتركه فارغًا لإزالته',
         'ws.delete.title': 'حذف مساحة العمل',
         'ws.delete.body': 'يُزال تسجيل مساحة العمل فقط؛ يبقى الدليل وسجلات الجلسات. هل تريد حذف «{name}»؟',
         'folder.rename.title': 'إعادة تسمية المجموعة',
@@ -655,6 +664,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} Unteragenten aktiv',
         'schedule.active': 'Aktive geplante Aufgabe',
         'menu.rename': 'Umbenennen',
+        'menu.wsAlias': 'Alias festlegen…',
         'menu.delete': 'Löschen',
         'menu.revealInExplorer': 'Im Explorer anzeigen',
         'menu.fork': 'Abzweigen',
@@ -786,6 +796,8 @@ window.__ModuleLoader__.load({
         'close': 'Schließen',
         'ws.rename.title': 'Arbeitsbereich umbenennen',
         'ws.rename.hint': 'Ein / im Namen bildet die Gruppenebene, z. B. web/frontend',
+        'ws.alias.title': 'Workspace-Alias festlegen',
+        'ws.alias.hint': 'Der Alias erscheint in 【】 vor dem Namen; leer lassen zum Entfernen',
         'ws.delete.title': 'Arbeitsbereich löschen',
         'ws.delete.body': 'Nur die Registrierung wird entfernt; Verzeichnis und Sitzungsprotokolle bleiben erhalten. „{name}“ löschen?',
         'folder.rename.title': 'Ordner umbenennen',
@@ -844,6 +856,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} sous-agents en cours',
         'schedule.active': 'Tâche planifiée active',
         'menu.rename': 'Renommer',
+        'menu.wsAlias': 'Définir un alias…',
         'menu.delete': 'Supprimer',
         'menu.revealInExplorer': "Afficher dans l'explorateur",
         'menu.fork': 'Bifurquer',
@@ -975,6 +988,8 @@ window.__ModuleLoader__.load({
         'close': 'Fermer',
         'ws.rename.title': 'Renommer l\'espace de travail',
         'ws.rename.hint': 'Un / dans le nom crée le groupe, par ex. web/frontend',
+        'ws.alias.title': 'Définir l\'alias de l\'espace de travail',
+        'ws.alias.hint': 'L\'alias apparaît avant le nom, entre 【】 ; laisser vide pour le retirer',
         'ws.delete.title': 'Supprimer l\'espace de travail',
         'ws.delete.body': 'Seule l\'inscription est supprimée; le dossier et les journaux de session sont conservés. Supprimer « {name} » ?',
         'folder.rename.title': 'Renommer le dossier',
@@ -1033,6 +1048,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} उप-एजेंट चल रहे हैं',
         'schedule.active': 'सक्रिय निर्धारित कार्य मौजूद',
         'menu.rename': 'नाम बदलें',
+        'menu.wsAlias': 'संक्षिप्त नाम सेट करें…',
         'menu.delete': 'हटाएँ',
         'menu.revealInExplorer': 'फ़ाइल एक्सप्लोरर में दिखाएँ',
         'menu.fork': 'शाखा बनाएँ',
@@ -1164,6 +1180,8 @@ window.__ModuleLoader__.load({
         'close': 'बंद करें',
         'ws.rename.title': 'कार्यस्थान का नाम बदलें',
         'ws.rename.hint': 'नाम में / समूह स्तर बनाता है, जैसे web/frontend',
+        'ws.alias.title': 'कार्यक्षेत्र का संक्षिप्त नाम सेट करें',
+        'ws.alias.hint': 'संक्षिप्त नाम नाम से पहले 【】 में दिखता है; हटाने के लिए खाली छोड़ें',
         'ws.delete.title': 'कार्यस्थान हटाएँ',
         'ws.delete.body': 'केवल पंजीकरण हटता है; निर्देशिका और सत्र लॉग बने रहते हैं। «{name}» हटाएँ?',
         'folder.rename.title': 'समूह का नाम बदलें',
@@ -1222,6 +1240,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} subagen berjalan',
         'schedule.active': 'Ada tugas terjadwal yang aktif',
         'menu.rename': 'Ganti nama',
+        'menu.wsAlias': 'Atur alias…',
         'menu.delete': 'Hapus',
         'menu.revealInExplorer': 'Tampilkan di Explorer',
         'menu.fork': 'Cabangkan',
@@ -1353,6 +1372,8 @@ window.__ModuleLoader__.load({
         'close': 'Tutup',
         'ws.rename.title': 'Ganti nama ruang kerja',
         'ws.rename.hint': '/ di nama membentuk tingkat grup, mis. web/frontend',
+        'ws.alias.title': 'Atur alias ruang kerja',
+        'ws.alias.hint': 'Alias tampil sebelum nama dalam 【】; kosongkan untuk menghapus',
         'ws.delete.title': 'Hapus ruang kerja',
         'ws.delete.body': 'Hanya pendaftarannya yang dihapus; direktori dan log sesi tetap ada. Hapus «{name}»?',
         'folder.rename.title': 'Ganti nama folder',
@@ -1411,6 +1432,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} sotto-agenti in esecuzione',
         'schedule.active': 'Attività pianificata attiva',
         'menu.rename': 'Rinomina',
+        'menu.wsAlias': 'Imposta alias…',
         'menu.delete': 'Elimina',
         'menu.revealInExplorer': 'Mostra nella cartella',
         'menu.fork': 'Dirama',
@@ -1542,6 +1564,8 @@ window.__ModuleLoader__.load({
         'close': 'Chiudi',
         'ws.rename.title': 'Rinomina area di lavoro',
         'ws.rename.hint': 'La / nel nome crea il gruppo, ad es. web/frontend',
+        'ws.alias.title': 'Imposta l\'alias dell\'area di lavoro',
+        'ws.alias.hint': 'L\'alias appare prima del nome, tra 【】; lascia vuoto per rimuoverlo',
         'ws.delete.title': 'Elimina area di lavoro',
         'ws.delete.body': 'Viene rimossa solo la registrazione; cartella e registri delle sessioni restano. Eliminare «{name}»?',
         'folder.rename.title': 'Rinomina cartella',
@@ -1600,6 +1624,7 @@ window.__ModuleLoader__.load({
         'status.subagents': 'サブエージェント {n} 件が実行中',
         'schedule.active': '有効なスケジュールタスクあり',
         'menu.rename': '名前を変更',
+        'menu.wsAlias': '略称を設定…',
         'menu.delete': '削除',
         'menu.revealInExplorer': 'エクスプローラーで表示',
         'menu.fork': 'フォーク',
@@ -1731,6 +1756,8 @@ window.__ModuleLoader__.load({
         'close': '閉じる',
         'ws.rename.title': 'ワークスペース名を変更',
         'ws.rename.hint': '名前に含まれる / が階層グループになります(例: web/frontend)',
+        'ws.alias.title': 'ワークスペースの略称を設定',
+        'ws.alias.hint': '略称は【】で囲んで名前の前に表示されます。空欄で解除',
         'ws.delete.title': 'ワークスペースを削除',
         'ws.delete.body': 'ワークスペースの登録だけを削除します,ディレクトリとセッション記録は残ります。「{name}」を削除しますか?',
         'folder.rename.title': 'フォルダー名を変更',
@@ -1789,6 +1816,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '하위 에이전트 {n}개 실행 중',
         'schedule.active': '활성 예약 작업 있음',
         'menu.rename': '이름 바꾸기',
+        'menu.wsAlias': '별칭 설정…',
         'menu.delete': '삭제',
         'menu.revealInExplorer': '탐색기에서 열기',
         'menu.fork': '포크',
@@ -1920,6 +1948,8 @@ window.__ModuleLoader__.load({
         'close': '닫기',
         'ws.rename.title': '워크스페이스 이름 바꾸기',
         'ws.rename.hint': '이름에 있는 / 가 단계 그룹이 됩니다(예: web/frontend)',
+        'ws.alias.title': '워크스페이스 별칭 설정',
+        'ws.alias.hint': '별칭은 【】로 감싸 이름 앞에 표시됩니다. 비우면 삭제됩니다',
         'ws.delete.title': '워크스페이스 삭제',
         'ws.delete.body': '워크스페이스 등록만 제거하며 디렉터리와 세션 기록은 그대로 남습니다. 「{name}」을(를) 삭제할까요?',
         'folder.rename.title': '폴더 이름 바꾸기',
@@ -1978,6 +2008,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} subagenten actief',
         'schedule.active': 'Actieve geplande taak',
         'menu.rename': 'Naam wijzigen',
+        'menu.wsAlias': 'Alias instellen…',
         'menu.delete': 'Verwijderen',
         'menu.revealInExplorer': 'Weergeven in Verkenner',
         'menu.fork': 'Afsplitsen',
@@ -2109,6 +2140,8 @@ window.__ModuleLoader__.load({
         'close': 'Sluiten',
         'ws.rename.title': 'Werkruimte naam wijzigen',
         'ws.rename.hint': 'Een / in de naam maakt de groepslaag, bijv. web/frontend',
+        'ws.alias.title': 'Werkruimtealias instellen',
+        'ws.alias.hint': 'De alias verschijnt in 【】 vóór de naam; laat leeg om te verwijderen',
         'ws.delete.title': 'Werkruimte verwijderen',
         'ws.delete.body': 'Alleen de registratie wordt verwijderd; de map en sessielogs blijven bestaan. «{name}» verwijderen?',
         'folder.rename.title': 'Mapnaam wijzigen',
@@ -2167,6 +2200,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} podagentów w toku',
         'schedule.active': 'Aktywne zadanie zaplanowane',
         'menu.rename': 'Zmień nazwę',
+        'menu.wsAlias': 'Ustaw skrót…',
         'menu.delete': 'Usuń',
         'menu.revealInExplorer': 'Pokaż w Eksploratorze',
         'menu.fork': 'Rozgałęź',
@@ -2298,6 +2332,8 @@ window.__ModuleLoader__.load({
         'close': 'Zamknij',
         'ws.rename.title': 'Zmień nazwę obszaru roboczego',
         'ws.rename.hint': '/ w nazwie tworzy grupę, np. web/frontend',
+        'ws.alias.title': 'Ustaw skrót obszaru roboczego',
+        'ws.alias.hint': 'Skrót pojawia się przed nazwą w 【】; puste pole usuwa skrót',
         'ws.delete.title': 'Usuń obszar roboczy',
         'ws.delete.body': 'Usuwane jest tylko zgłoszenie; katalog i dzienniki sesji zostają. Usunąć „{name}”?',
         'folder.rename.title': 'Zmień nazwę folderu',
@@ -2356,6 +2392,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} subagentes em execução',
         'schedule.active': 'Tarefa agendada ativa',
         'menu.rename': 'Renomear',
+        'menu.wsAlias': 'Definir apelido…',
         'menu.delete': 'Excluir',
         'menu.revealInExplorer': 'Mostrar na pasta',
         'menu.fork': 'Bifurcar',
@@ -2487,6 +2524,8 @@ window.__ModuleLoader__.load({
         'close': 'Fechar',
         'ws.rename.title': 'Renomear espaço de trabalho',
         'ws.rename.hint': 'A / no nome cria o grupo, por exemplo web/frontend',
+        'ws.alias.title': 'Definir apelido do espaço de trabalho',
+        'ws.alias.hint': 'O apelido aparece antes do nome, entre 【】; deixe vazio para remover',
         'ws.delete.title': 'Excluir espaço de trabalho',
         'ws.delete.body': 'Apenas o registro é removido; o diretório e os logs de sessão são mantidos. Excluir «{name}»?',
         'folder.rename.title': 'Renomear pasta',
@@ -2545,6 +2584,7 @@ window.__ModuleLoader__.load({
         'status.subagents': 'Выполняется субагентов: {n}',
         'schedule.active': 'Есть активная задача по расписанию',
         'menu.rename': 'Переименовать',
+        'menu.wsAlias': 'Задать псевдоним…',
         'menu.delete': 'Удалить',
         'menu.revealInExplorer': 'Показать в проводнике',
         'menu.fork': 'Ответвить',
@@ -2676,6 +2716,8 @@ window.__ModuleLoader__.load({
         'close': 'Закрыть',
         'ws.rename.title': 'Переименовать рабочую область',
         'ws.rename.hint': 'Символ / в имени задаёт группу, например web/frontend',
+        'ws.alias.title': 'Псевдоним рабочей области',
+        'ws.alias.hint': 'Псевдоним отображается перед именем в 【】; пустое значение удаляет его',
         'ws.delete.title': 'Удалить рабочую область',
         'ws.delete.body': 'Удаляется только регистрация; каталог и журналы сессий остаются. Удалить «{name}»?',
         'folder.rename.title': 'Переименовать папку',
@@ -2734,6 +2776,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} underagenter körs',
         'schedule.active': 'Aktiv schemalagd uppgift',
         'menu.rename': 'Byt namn',
+        'menu.wsAlias': 'Ange alias…',
         'menu.delete': 'Ta bort',
         'menu.revealInExplorer': 'Visa i Utforskaren',
         'menu.fork': 'Förgrena',
@@ -2865,6 +2908,8 @@ window.__ModuleLoader__.load({
         'close': 'Stäng',
         'ws.rename.title': 'Byt namn på arbetsyta',
         'ws.rename.hint': 'Ett / i namnet bildar gruppnivån, t.ex. web/frontend',
+        'ws.alias.title': 'Ange arbetsytealias',
+        'ws.alias.hint': 'Aliaset visas före namnet inom 【】; lämna tomt för att ta bort',
         'ws.delete.title': 'Ta bort arbetsyta',
         'ws.delete.body': 'Endast registreringen tas bort; katalogen och sessionsloggarna finns kvar. Ta bort «{name}»?',
         'folder.rename.title': 'Byt namn på mapp',
@@ -2923,6 +2968,7 @@ window.__ModuleLoader__.load({
         'status.subagents': 'ตัวแทนย่อย {n} รายกำลังทำงาน',
         'schedule.active': 'มีงานตั้งเวลาใช้งานอยู่',
         'menu.rename': 'เปลี่ยนชื่อ',
+        'menu.wsAlias': 'ตั้งชื่อย่อ…',
         'menu.delete': 'ลบ',
         'menu.revealInExplorer': 'เปิดในตัวจัดการไฟล์',
         'menu.fork': 'แยกสาย',
@@ -3054,6 +3100,8 @@ window.__ModuleLoader__.load({
         'close': 'ปิด',
         'ws.rename.title': 'เปลี่ยนชื่อพื้นที่ทำงาน',
         'ws.rename.hint': '/ ในชื่อคือระดับกลุ่ม เช่น web/frontend',
+        'ws.alias.title': 'ตั้งชื่อย่อของพื้นที่ทำงาน',
+        'ws.alias.hint': 'ชื่อย่อจะแสดงก่อนชื่อใน 【】 เว้นว่างเพื่อลบ',
         'ws.delete.title': 'ลบพื้นที่ทำงาน',
         'ws.delete.body': 'ลบเฉพาะทะเบียนพื้นที่ทำงาน ไดเรกทอรีและบันทึกเซสชันยังอยู่ ลบ «{name}» หรือไม่',
         'folder.rename.title': 'เปลี่ยนชื่อกลุ่ม',
@@ -3112,6 +3160,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} alt ajan çalışıyor',
         'schedule.active': 'Etkin zamanlanmış görev var',
         'menu.rename': 'Yeniden adlandır',
+        'menu.wsAlias': 'Takma ad ayarla…',
         'menu.delete': 'Sil',
         'menu.revealInExplorer': 'Dosya Gezgininde aç',
         'menu.fork': 'Çatalla',
@@ -3243,6 +3292,8 @@ window.__ModuleLoader__.load({
         'close': 'Kapat',
         'ws.rename.title': 'Çalışma alanını yeniden adlandır',
         'ws.rename.hint': 'Addaki / grup düzeyini oluşturur, örn. web/frontend',
+        'ws.alias.title': 'Çalışma alanı takma adını ayarla',
+        'ws.alias.hint': 'Takma ad, adın önünde 【】 içinde görünür; kaldırmak için boş bırakın',
         'ws.delete.title': 'Çalışma alanını sil',
         'ws.delete.body': 'Yalnızca kayıt kaldırılır; dizin ve oturum kayıtları kalır. «{name}» silinsin mi?',
         'folder.rename.title': 'Klasörü yeniden adlandır',
@@ -3301,6 +3352,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} tác nhân con đang chạy',
         'schedule.active': 'Có tác vụ hẹn giờ đang hoạt động',
         'menu.rename': 'Đổi tên',
+        'menu.wsAlias': 'Đặt tên viết tắt…',
         'menu.delete': 'Xóa',
         'menu.revealInExplorer': 'Hiển thị trong File Explorer',
         'menu.fork': 'Tách nhánh',
@@ -3432,6 +3484,8 @@ window.__ModuleLoader__.load({
         'close': 'Đóng',
         'ws.rename.title': 'Đổi tên không gian làm việc',
         'ws.rename.hint': 'Dấu / trong tên tạo thành nhóm tầng, ví dụ web/frontend',
+        'ws.alias.title': 'Đặt tên viết tắt cho không gian làm việc',
+        'ws.alias.hint': 'Tên viết tắt hiển thị trước tên trong 【】; để trống để xóa',
         'ws.delete.title': 'Xóa không gian làm việc',
         'ws.delete.body': 'Chỉ xóa đăng ký; thư mục và nhật ký phiên vẫn được giữ. Xóa «{name}»?',
         'folder.rename.title': 'Đổi tên nhóm',
@@ -3490,6 +3544,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} 個子任務運行緊',
         'schedule.active': '有進行緊嘅定時任務',
         'menu.rename': '重新命名',
+        'menu.wsAlias': '設置簡稱…',
         'menu.delete': '刪除',
         'menu.revealInExplorer': '在資源管理員中開啟',
         'menu.fork': '分叉',
@@ -3621,6 +3676,8 @@ window.__ModuleLoader__.load({
         'close': '關閉',
         'ws.rename.title': '重新命名工作區',
         'ws.rename.hint': '名稱入面嘅 / 就係層級分組,例如 web/前端',
+        'ws.alias.title': '設置項目簡稱',
+        'ws.alias.hint': '簡稱顯示喺名稱前面,自動加埋【】,留空就清除',
         'ws.delete.title': '刪除工作區',
         'ws.delete.body': '只會移除工作區登記,目錄同對話記錄都會保留。確定刪除「{name}」?',
         'folder.rename.title': '重新命名分組',
@@ -3679,6 +3736,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} 個子任務運行緊',
         'schedule.active': '有進行緊嘅定時任務',
         'menu.rename': '重新命名',
+        'menu.wsAlias': '設置簡稱…',
         'menu.delete': '刪除',
         'menu.revealInExplorer': '在資源管理員中開啟',
         'menu.fork': '分叉',
@@ -3810,6 +3868,8 @@ window.__ModuleLoader__.load({
         'close': '關閉',
         'ws.rename.title': '重新命名工作區',
         'ws.rename.hint': '名稱入面嘅 / 就係層級分組,例如 web/前端',
+        'ws.alias.title': '設置項目簡稱',
+        'ws.alias.hint': '簡稱顯示喺名稱前面,自動加埋【】,留空就清除',
         'ws.delete.title': '刪除工作區',
         'ws.delete.body': '只會移除工作區登記,目錄同對話記錄都會保留。確定刪除「{name}」?',
         'folder.rename.title': '重新命名分組',
@@ -3868,6 +3928,7 @@ window.__ModuleLoader__.load({
         'status.subagents': '{n} 個子任務執行中',
         'schedule.active': '有進行中的排程工作',
         'menu.rename': '重新命名',
+        'menu.wsAlias': '設定簡稱…',
         'menu.delete': '刪除',
         'menu.revealInExplorer': '在檔案總管中開啟',
         'menu.fork': '分支',
@@ -3999,6 +4060,8 @@ window.__ModuleLoader__.load({
         'close': '關閉',
         'ws.rename.title': '重新命名工作區',
         'ws.rename.hint': '名稱中的 / 即層級群組,例如 web/前端',
+        'ws.alias.title': '設定項目簡稱',
+        'ws.alias.hint': '簡稱顯示在名稱前面並自動加上【】,留空即清除',
         'ws.delete.title': '刪除工作區',
         'ws.delete.body': '僅移除工作區登錄,目錄與工作階段記錄都會保留。確定刪除「{name}」?',
         'folder.rename.title': '重新命名群組',
@@ -5108,6 +5171,9 @@ window.__ModuleLoader__.load({
       // padding covers the widest rim (2px at the top of the slider). margin
       // cancels it, so text still starts and truncates where it did.
       '.bw-row-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px;margin:-3px}',
+      // Workspace alias prefix (v0.38.0): the user's chosen accent, kept as a
+      // literal — it is a deliberate highlight, not a theme-token surface.
+      '.bw-ws-alias{color:#4176e6}',
       '.bw-session-row .bw-row-label{padding:0;margin:0 6px 0 4px}',
       /* Marquee: Chromium keeps painting the ellipsis at the right edge of a
          scrolling ellipsis element (engine behavior; official rows share it).
@@ -5394,7 +5460,7 @@ window.__ModuleLoader__.load({
       // LITERAL, not a spread of DEFAULT_APPEARANCE: init() is eval-harness
       // friendly (no cross-section reference), and the smoke suite asserts the
       // two stay in lockstep field by field.
-      init: () => ({ expanded: {}, sessionsExpanded: {}, sessionGroups: {}, sessionOrder: {}, prefs: { compactChains: true, sessionLimit: 0, appearance: { color: '', glow: 0, weight: 0, shadow: false, stroke: false, strokeWidth: 1, strokeColor: '#808080' } }, styling: {}, groupBy: 'workspace-tree', orderBy: 'manual', archivedFilter: 'default', workspaceGroupMode: 'disk', sessionTitleSlash: true, workspaceTitleSlash: false, ungroupedOpen: true, folders: { ws: {}, sess: {} }, projectGroups: {}, projectGroupOrder: [], projectRootOpen: true }),
+      init: () => ({ expanded: {}, sessionsExpanded: {}, sessionGroups: {}, sessionOrder: {}, prefs: { compactChains: true, sessionLimit: 0, appearance: { color: '', glow: 0, weight: 0, shadow: false, stroke: false, strokeWidth: 1, strokeColor: '#808080' } }, styling: {}, groupBy: 'workspace-tree', orderBy: 'manual', archivedFilter: 'default', workspaceGroupMode: 'disk', sessionTitleSlash: true, workspaceTitleSlash: false, ungroupedOpen: true, folders: { ws: {}, sess: {} }, projectGroups: {}, projectGroupOrder: [], projectRootOpen: true, aliases: {} }),
       // NOTE: hydration REPLACES the state with the persisted whole value —
       // init defaults never merge. Every action must tolerate a missing key
       // (states persisted by older plugin versions lack sessionGroups), and
@@ -5427,6 +5493,18 @@ window.__ModuleLoader__.load({
         setSessionGroupExpanded: (d, key, value) => { if (!d.sessionGroups) d.sessionGroups = {}; d.sessionGroups[key] = value },
         setPref: (d, key, value) => { if (!d.prefs) d.prefs = {}; d.prefs[key] = value },
         setStyling: (d, key, value) => { if (!d.styling) d.styling = {}; if (value === null) delete d.styling[key]; else d.styling[key] = value },
+        // Workspace alias (v0.38.0): a per-workspace display prefix ("简称")
+        // shown before the title in the tree, wrapped in 【】 by the row
+        // renderer. Browser-local like the collapse state and the project
+        // groups — never rides the cross-device sync. '' / whitespace clears.
+        setWorkspaceAlias: (d, workspaceId, alias) => {
+          const id = String(workspaceId == null ? '' : workspaceId)
+          if (id === '') return
+          if (!d.aliases || typeof d.aliases !== 'object') d.aliases = {}
+          const clean = String(alias == null ? '' : alias).trim()
+          if (clean === '') delete d.aliases[id]
+          else d.aliases[id] = clean
+        },
         // Browser-local session order (v0.10.2): the fallback channel for
         // drag-to-reorder on hosts that no longer inject insertSessionBefore
         // (dsh 0.1.6-alpha.1). Per-workspace and per-browser on purpose — the
@@ -6502,7 +6580,7 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function WorkspaceRow({ workspace, depth, count, sessionsOpen, onToggle, onStart, onContextMenu, currentInside, menuOpen, dropHalf, dropInto, dragEvents, custStyle, iconMode, pulse, newSessionLabel, newSessionAria, hoverBody, dataRowKey, t }) {
+    function WorkspaceRow({ workspace, depth, count, sessionsOpen, onToggle, onStart, onContextMenu, currentInside, menuOpen, dropHalf, dropInto, dragEvents, custStyle, iconMode, pulse, newSessionLabel, newSessionAria, hoverBody, dataRowKey, t, alias }) {
       const iconEl = iconOf(iconMode, sessionsOpen)
       // v0.37.6: same per-state pick as FolderRow (see the note there).
       const pulseColor = pulse ? ((custStyle && custStyle['--bw-pulse-' + pulse]) || PULSE_COLORS[pulse] || PULSE_COLORS.ongoing) : null
@@ -6525,7 +6603,12 @@ window.__ModuleLoader__.load({
         // the folder glyph blue (folderActive), not the whole row.
         E('span', { className: cls('bw-chevron', sessionsOpen && 'bw-chevron-open') }, E('span', { className: 'bw-arrow' }, icon('IconTriangleRightFill14', 14))),
         E('span', { className: cls('bw-row-icon', 'bw-folder-cell', currentInside && !pulse && 'bw-folder-active') }, iconChild),
-        E('span', { className: cls('bw-row-label', pulse && custStyle && custStyle.textShadow && 'bw-pulse-text'), title: workspace.title || workspace.leaf }, workspace.leaf),
+        // Workspace alias (v0.38.0): the 【简称】 prefix renders BEFORE the
+        // leaf in the user's accent color; the row tooltip carries it too.
+        E('span', { className: cls('bw-row-label', pulse && custStyle && custStyle.textShadow && 'bw-pulse-text'), title: (alias ? '【' + alias + '】' : '') + (workspace.title || workspace.leaf) },
+          alias ? E('span', { className: 'bw-ws-alias' }, '【' + alias + '】') : null,
+          workspace.leaf,
+        ),
         count > 0 ? E('span', { className: 'bw-row-count' }, String(count)) : null,
         // The in-row ellipsis is retired (mirrors the session-row decision):
         // the ctx surface is the right-click path; hover keeps only the
@@ -7942,6 +8025,11 @@ window.__ModuleLoader__.load({
       const projectGroupOrderList = typeof useStore === 'function'
         ? useStore(state => (state && state.projectGroupOrder) || EMPTY_LIST)
         : EMPTY_LIST
+      // Workspace aliases (v0.38.0): the picker mirrors the sidebar tree, so
+      // the same 【简称】 prefix rides in front of the leaf here too.
+      const aliasesMap = typeof useStore === 'function'
+        ? useStore(state => (state && state.aliases) || EMPTY_FOLDERS)
+        : EMPTY_FOLDERS
       // Occupancy is the only reactive fact here: the ledger read re-runs on
       // every render, so the count just forces the re-render when the shipped
       // occupant loads or unloads (its identity is stable while occupied).
@@ -7994,11 +8082,15 @@ window.__ModuleLoader__.load({
           || workspace.title || workspace.leaf || '')
         const workspaceRows = (entry, depth, deep) => {
           const workspace = entry.workspace || entry
+          const alias = workspace.workspaceId !== undefined && aliasesMap
+            ? (typeof aliasesMap[workspace.workspaceId] === 'string' ? aliasesMap[workspace.workspaceId] : '')
+            : ''
+          const label = labelOf(workspace)
           out.push(E(PickerRow, {
             key: 'w:' + String(workspace.workspaceId),
             depth,
             glyph: icon('IconFolderCloseRegular', 16),
-            label: labelOf(workspace),
+            label: alias ? [E('span', { className: 'bw-ws-alias' }, '【' + alias + '】'), label] : label,
             checked: workspace.workspaceId === selectedId,
             onSelect: () => pick(workspace),
           }))
@@ -8043,7 +8135,7 @@ window.__ModuleLoader__.load({
           for (const entry of all) workspaceRows(entry, 0, false)
         }
         return out
-      }, [tree, groupBy, folded, selectedId, onPick])
+      }, [tree, groupBy, folded, selectedId, onPick, aliasesMap])
 
       const flowAvailable = flowCount > 0
       const addEntry = flowAvailable
@@ -8231,6 +8323,15 @@ window.__ModuleLoader__.load({
       // key, so every read falls back to the empty bag.
       const projectGroupsMap = useStore ? (useStore(s => s.projectGroups) || EMPTY_FOLDERS) : EMPTY_FOLDERS
       const projectGroupOrderList = useStore ? (useStore(s => s.projectGroupOrder) || EMPTY_LIST) : EMPTY_LIST
+      // Workspace aliases (v0.38.0): browser-local display prefixes, read with
+      // the same missing-key tolerance as every other bag in this store (old
+      // snapshots have no `aliases` key at all).
+      const aliasesMap = useStore ? (useStore(s => s.aliases) || EMPTY_FOLDERS) : EMPTY_FOLDERS
+      /** Alias prefix of one workspace ('' = none); stored keys are strings. */
+      const wsAliasOf = (workspaceId) => {
+        const v = aliasesMap ? aliasesMap[workspaceId] : undefined
+        return typeof v === 'string' ? v : ''
+      }
       const projectRootOpen = useStore ? (useStore(s => s.projectRootOpen) !== false) : true
       // View options (v0.13). Selector reads take fallbacks: hydration
       // replaces the whole persisted value, so states written by older
@@ -9004,10 +9105,17 @@ window.__ModuleLoader__.load({
       // (#FFFFFF title, #CFD3D6 meta, #ADB2B8 status), and the copy rides
       // the official 'workspace' dictionary; a missing key degrades to the
       // aligned bw time label.
-      const workspaceHoverBody = (workspace) => E('div', { className: 'bw-hover-card' },
-        E('div', { className: 'bw-hover-title' }, workspace.title || workspace.leaf),
-        workspace.path ? E('div', { className: 'bw-hover-path' }, workspace.path) : null,
-      )
+      const workspaceHoverBody = (workspace) => {
+        // v0.38.0: the hover card mirrors the row label, alias prefix included.
+        const alias = wsAliasOf(workspace.workspaceId)
+        return E('div', { className: 'bw-hover-card' },
+          E('div', { className: 'bw-hover-title' },
+            alias ? E('span', { className: 'bw-ws-alias' }, '【' + alias + '】') : null,
+            workspace.title || workspace.leaf,
+          ),
+          workspace.path ? E('div', { className: 'bw-hover-path' }, workspace.path) : null,
+        )
+      }
       const sessionHoverTime = (node) => {
         if (typeof ui.relativeTime !== 'function') return timeLabel(node.updatedAt, now, t)
         const r = ui.relativeTime(node.updatedAt, now)
@@ -9649,6 +9757,9 @@ window.__ModuleLoader__.load({
       }
 
       const submitWorkspaceDelete = (workspace) => {
+        // v0.38.0: a deleted workspace takes its alias with it — the bag is
+        // browser-local and no registry event would ever clean it up.
+        if (actions && typeof actions.setWorkspaceAlias === 'function') actions.setWorkspaceAlias(workspace.workspaceId, '')
         Promise.resolve()
           .then(() => deleteWorkspace(workspace.workspaceId))
           .then(() => setDialog(null))
@@ -9868,6 +9979,7 @@ window.__ModuleLoader__.load({
           newSessionAria: shortcutAria('session.new'),
           pulse,
           t,
+          alias: wsAliasOf(workspace.workspaceId),
         })]
         // Disk-nested child workspaces render under the SAME expansion
         // toggle, above the session tree — the nesting is a filesystem
@@ -10239,6 +10351,11 @@ window.__ModuleLoader__.load({
             ...(revealFace ? [{ id: 'reveal', label: t('menu.revealInExplorer'), icon: icon('IconFolderOpenOutline16', 16) }] : []),
             { id: 'delete', label: ot ? ot('delete.workspace') : t('menu.delete'), icon: icon('IconTrashOutline16', 16), danger: true },
             { type: 'separator', id: 'bw-sep' },
+            // v0.38.0: the workspace alias ("简称") — dialog input like
+            // rename, but a pure display prefix that never touches the
+            // stored title. A bw-only entry: it rides after the separator,
+            // per the menu-hygiene rule.
+            { id: 'ws-alias', label: t('menu.wsAlias'), icon: icon('IconEditOutline16', 16) },
             ...wsGroupItems,
             ...pgItems,
             customizeEntry,
@@ -10314,6 +10431,7 @@ window.__ModuleLoader__.load({
         else if (kind === 'folder' && id === 'delete-folder') setDialog({ kind: 'folder-delete', path: payload.path, scope: payload.scope, name: payload.name })
         else if (kind === 'sgroup' && id === 'delete-sgroup') setDialog({ kind: 'sgroup-delete', target: payload })
         else if (kind === 'workspace' && id === 'rename') setDialog({ kind: 'ws-rename', workspace: payload })
+        else if (kind === 'workspace' && id === 'ws-alias') setDialog({ kind: 'ws-alias', workspace: payload })
         else if (kind === 'workspace' && id === 'reveal') {
           // v0.37.4: hand the workspace directory to the Host's native file
           // manager through the official channel (no shell strings of our
@@ -10416,6 +10534,17 @@ window.__ModuleLoader__.load({
           hint: workspaceSlash ? t('ws.rename.hint') : null,
           initial: dialog.workspace.title || dialog.workspace.leaf,
           onConfirm: (v) => submitWorkspaceRename(dialog.workspace, v),
+          onClose: () => setDialog(null),
+          t,
+        })
+        // v0.38.0: the workspace alias. Empty input CLEARS the prefix (the
+        // action deletes the key) — the hint says so in every language.
+        if (dialog.kind === 'ws-alias') return E(TextDialog, {
+          key: 'ws-alias',
+          title: t('ws.alias.title'),
+          initial: wsAliasOf(dialog.workspace.workspaceId),
+          hint: t('ws.alias.hint'),
+          onConfirm: (v) => { actions.setWorkspaceAlias(dialog.workspace.workspaceId, v); setDialog(null) },
           onClose: () => setDialog(null),
           t,
         })
