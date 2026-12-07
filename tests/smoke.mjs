@@ -1326,7 +1326,16 @@ test('group move: the retired header "New group" button (v0.36.2) and its two su
   assert.match(text, /onClick: collapseEntireTree,/, 'collapse-all wiring')
   assert.match(text, /disabled: currentId === undefined \|\| currentId === null/, 'reveal needs a current session')
   assert.match(text, /icon\('IconGoalOutline16', 16\)/, 'reveal uses the goal/target glyph from the shipped set')
-  assert.match(text, /icon\('IconChevronUpOutline14', 16\)/, 'collapse-all uses the chevron-up glyph')
+  // v0.38.2: the collapse-all glyph is a stacked DOUBLE chevron (user sample):
+  // the upper outline points down and the lower one points UP (tips facing
+  // each other) — the host set has no such artwork, so two official chevron
+  // outlines ride a tight column; the header pair hides while the search
+  // input is open.
+  assert.match(text, /bw-collapse-glyph/, 'collapse-all stacks the double-chevron glyph')
+  assert.match(text, /icon\('IconChevronDownOutline14', 14\)/, 'upper chevron points down')
+  assert.match(text, /icon\('IconChevronUpOutline14', 14\)/, 'lower chevron points up')
+  assert.match(text, /\.bw-collapse-glyph svg\+svg\{margin-top:-6px\}/, 'the column overlap is styled')
+  assert.match(text, /\.\.\(\(searchOpen \|\| query !== ''\) \? \[\] : \[/, 'the header pair hides while search is open')
   // Reveal expands each ancestor class: disk chain, project-group bins, name
   // folders (with the disk-level idPrefix), session sub-groups, Ungrouped.
   assert.match(text, /const revealCurrent = \(\) => \{/)

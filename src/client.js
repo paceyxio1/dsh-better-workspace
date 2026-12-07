@@ -5087,6 +5087,12 @@ window.__ModuleLoader__.load({
       '.bw-header{display:flex;align-items:center;gap:2px;padding:10px 10px 4px;flex:none}',
       '.bw-header-title{flex:1;font-size:14px;font-weight:400;line-height:20px;color:var(--dsw-alias-label-tertiary,#9a9a9a);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
       '.bw-icon-btn{flex:none;width:24px;height:24px;border:none;background:transparent;border-radius:var(--dsw-radius-sm,6px);display:grid;place-items:center;color:var(--dsw-alias-label-secondary,#b8b8b8);cursor:pointer;padding:0}',
+      // Collapse-all glyph (v0.38.2): the host set has no double-chevron
+      // artwork, so two official chevron outlines ride a tight column — the
+      // upper one points DOWN, the lower one points UP (tips facing each
+      // other, the collapse shape the user sampled).
+      '.bw-collapse-glyph{display:inline-flex;flex-direction:column;align-items:center;line-height:0}',
+      '.bw-collapse-glyph svg+svg{margin-top:-6px}',
       '.bw-icon-btn:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.15));color:var(--dsw-alias-label-primary,#e6e6e6)}',
       // Official row iconButton (Rows.module.css): a bare 16px tertiary
       // square — the shipped strip buttons ride this, not the 24px
@@ -10998,22 +11004,30 @@ window.__ModuleLoader__.load({
           // button used to sit — REVEAL expands every ancestor of the current
           // session and scrolls it into view; COLLAPSE-ALL folds the entire
           // tree (groups + session lists) in one dispatch.
-          E('button', {
-            type: 'button',
-            className: 'bw-icon-btn',
-            'aria-label': t('action.reveal'),
-            title: t('action.reveal'),
-            onClick: revealCurrent,
-            disabled: currentId === undefined || currentId === null,
-          }, icon('IconGoalOutline16', 16)),
-          E('button', {
-            type: 'button',
-            className: 'bw-icon-btn',
-            'aria-label': t('action.collapseAll'),
-            title: t('action.collapseAll'),
-            onClick: collapseEntireTree,
-            disabled: (items || []).length === 0,
-          }, icon('IconChevronUpOutline14', 16)),
+          // v0.38.2: while the search input is open the two tree-wide
+          // affordances step aside (they cost header width the input wants);
+          // closing the input brings them straight back.
+          ...((searchOpen || query !== '') ? [] : [
+            E('button', {
+              type: 'button',
+              className: 'bw-icon-btn',
+              'aria-label': t('action.reveal'),
+              title: t('action.reveal'),
+              onClick: revealCurrent,
+              disabled: currentId === undefined || currentId === null,
+            }, icon('IconGoalOutline16', 16)),
+            E('button', {
+              type: 'button',
+              className: 'bw-icon-btn',
+              'aria-label': t('action.collapseAll'),
+              title: t('action.collapseAll'),
+              onClick: collapseEntireTree,
+              disabled: (items || []).length === 0,
+            }, E('span', { className: 'bw-collapse-glyph', 'aria-hidden': 'true' },
+              icon('IconChevronDownOutline14', 14),
+              icon('IconChevronUpOutline14', 14),
+            )),
+          ]),
           (searchOpen || query !== '') ? E('input', {
             ref: searchInputRef,
             className: 'bw-input',
