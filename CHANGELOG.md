@@ -3,6 +3,16 @@
 > 倒序排列,新版本条目在最上面。条目格式:`## vX.Y.Z — YYYY-MM-DD` + 类型(feat / fix / docs / chore)+ 要点 + 相关链接。
 > 纪律见 AGENTS.md「变更记录纪律」:发版前先更新本文件并随版本提交;事故复盘、复现与真机验证记录也记在这里。
 
+## v0.38.3 — 2026-12-09
+
+**类型**:fix / DSH 升级到 **0.2.2-rc.5** 后侧栏右键菜单打不开(用户:「更新了 dsh 的 app 以后侧栏的右键失效了,没办法打开右键菜单」)。
+
+- **根因(实证,非推测)**:从安装包 `resources/app.asar` 里取出宿主实现比对——`@deepseek-ai/dsh-client-ui-primitives` 的 Menu 原语**退役了 `getAnchorRect` 回调**(全量搜索新版产物:整个 app.asar 内 `getAnchorRect` 命中 **0** 次),改用 **`anchorPoint: { x, y }`** 视口坐标 + `contextual` 右键语义定位。本插件只传旧回调 ⇒ 新宿主拿不到锚点,菜单 `open` 了却无处定位,表现为「右键没有任何反应」。同版本新增的 `@deepseek-ai/dsh-client-ui-context-menu` 共享 overlay 正是这套新组合(`anchor:null` / `portal` / `contextual` / `anchorPoint` / `autoFocus`)。
+- **修复**:右键菜单同时携带**两代契约**——`anchorPoint` + `contextual` + `autoFocus`(0.2.2+)与 `getAnchorRect`(pre-0.2.2)。新宿主忽略未知的旧回调,旧宿主忽略未知的新字段,双向兼容不需要分支判断。
+- **连带修复同类隐患**:对话空态工作区选择器(`HeroWorkspacePicker`)原本也只靠 `getAnchorRect` 定位;新宿主 Menu 支持 `anchorRef`(触发元素 ref),遂同时传 `anchorRef` + 旧回调,0.2.2+ 由 ref 锚定,旧宿主仍走矩形回调。
+- **同时核验未受影响的契约**(避免下一轮踩雷):`Modal`(open/onClose/title/closeLabel/footer)、`HoverCard`(anchor/content/openDelayMs/grouped/copyText…)、`Toast`(text/tone/actions/onDone)、Menu 的 `anchor` 触发元素与 `{ type: 'label' }` 分隔项——均在 0.2.2-rc.5 中保持原名原义,无需改动。
+- 冒烟 78 保持全绿,并新增 4 条断言锁死新契约(`anchorPoint` / `contextual` / 双回调共存 / hero 选择器 `anchorRef`),防止未来再退回单契约。
+
 ## v0.38.2 — 2026-12-07
 
 **类型**:feat / 区头两处微调(用户:「打开搜索输入框的时候隐藏左边的定位按钮和收起按钮,并把收起按钮的图标改成截图那种双 chevron 形状」)。

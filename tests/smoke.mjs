@@ -1131,7 +1131,19 @@ test('context menu: official alignment via the workspace dictionary (0.14.0)', (
   assert.match(text, /deliberately NOT styled destructive/)
   // Rendered through the official primitives Menu, positioned by the event.
   assert.match(text, /typeof ui\.Menu === 'function'\) \? E\(ui\.Menu/)
-  assert.match(text, /getAnchorRect: \(\) => new DOMRect\(ctx\.x, ctx\.y, 0, 0\)/)
+  // dsh 0.2.2-rc.5 RETIRED the `getAnchorRect` callback: the primitive now
+  // positions from `anchorPoint` (a viewport coordinate) and `contextual`
+  // marks right-click semantics. Both spellings ship together so a pre-0.2.2
+  // host keeps the old callback and the new host ignores it — losing the
+  // anchorPoint arm is exactly what silently broke right-click after the app
+  // update, so it is asserted here.
+  assert.match(text, /anchorPoint: \{ x: ctx\.x, y: ctx\.y \}/, 'right-click menu carries the new anchorPoint contract')
+  assert.match(text, /contextual: true/, 'right-click menu opts into contextual semantics')
+  assert.match(text, /getAnchorRect: \(\) => new DOMRect\(ctx\.x, ctx\.y, 0, 0\)/, 'the pre-0.2.2 callback stays for older hosts')
+  // The empty-state hero picker anchors through `anchorRef` on 0.2.2+ and the
+  // retired rect callback on older hosts.
+  assert.match(text, /anchorRef !== null && anchorRef !== undefined \? \{ anchorRef \} : \{\}/, 'hero picker forwards anchorRef')
+  assert.match(text, /getAnchorRect: \(\) => \(anchorRef && anchorRef\.current/, 'hero picker keeps the rect fallback')
   // dsh 0.2.1-alpha.5's fifth official entry rides after archive (order 450):
   // the clipboard write is feature-probed on the host primitive, so the whole
   // row hides where the primitives lack it.

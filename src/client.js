@@ -8210,6 +8210,10 @@ window.__ModuleLoader__.load({
           portal: true,
           dense: true,
           side: 'bottom',
+          // dsh 0.2.2-rc.5 replaced the `getAnchorRect` callback with a plain
+          // `anchorRef` (the trigger element). Both spellings ride along:
+          // pre-0.2.2 hosts position from the rect, newer ones from the ref.
+          ...(anchorRef !== null && anchorRef !== undefined ? { anchorRef } : {}),
           getAnchorRect: () => (anchorRef && anchorRef.current ? anchorRef.current.getBoundingClientRect() : null),
           onClose: () => { if (typeof onClose === 'function') onClose() },
           onSelect: (id) => { if (id === HERO_ADD_ID) openFlow() },
@@ -11085,9 +11089,12 @@ window.__ModuleLoader__.load({
         dialogElement,
         (ctx !== null && typeof ui.Menu === 'function') ? E(ui.Menu, {
           // Right-click opens the SAME menu surface the official ⋯ button
-          // renders (primitives Menu, portal, dense): getAnchorRect feeds
-          // the event coordinates as the anchor rect — portal mode positions
-          // from it directly, no in-place wrapper needed.
+          // renders (primitives Menu, portal, dense). dsh 0.2.2-rc.5 RETIRED
+          // the `getAnchorRect` callback — the primitive now positions from
+          // `anchorPoint` (a viewport coordinate, exactly what a right-click
+          // has) with `contextual` for right-click semantics. Both spellings
+          // ride along so pre-0.2.2 hosts keep working unchanged; the new
+          // host ignores the unknown prop and the old one ignores this one.
           open: true,
           onClose: () => setCtx(null),
           items: menuEntries(),
@@ -11095,6 +11102,10 @@ window.__ModuleLoader__.load({
           align: 'start',
           dense: true,
           portal: true,
+          anchor: null,
+          anchorPoint: { x: ctx.x, y: ctx.y },
+          contextual: true,
+          autoFocus: true,
           getAnchorRect: () => new DOMRect(ctx.x, ctx.y, 0, 0),
         }) : (ctx !== null ? E('div', {
           className: 'bw-ctx-overlay',
