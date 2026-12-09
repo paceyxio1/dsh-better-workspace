@@ -1364,6 +1364,41 @@ test('group move: the retired header "New group" button (v0.36.2) and its two su
   assert.match(text, /if \(f\.kind === 'ws'\) \{ foldWorkspace\(f\.workspace\); continue \}/)
 })
 
+test('row hover fill: platform interactive token, not a white/black mix', () => {
+  const text = read('src/client.js')
+  // v0.38.4: hovering a folder / workspace / session row paints the SAME fill
+  // the official rows use (0.2.2-rc.5 ui-workspace Rows.module.css:
+  // .projectRow:hover, .sessionRow:hover, .sessionRow.selected,
+  // .sessionRow.menuOpen => --dsw-alias-interactive-bg-hover).
+  assert.match(
+    text,
+    /@media \(hover:hover\)\{\.bw-row:hover\{background-color:var\(--dsw-alias-interactive-bg-hover,rgba\(127,127,127,\.15\)\)\}\}/,
+    'row hover rides the platform interactive fill inside the hover media query',
+  )
+  assert.match(
+    text,
+    /\.bw-row\.menu-open,\.bw-row-current\{background-color:var\(--dsw-alias-interactive-bg-hover,rgba\(127,127,127,\.15\)\)\}/,
+    'the open-menu row keeps the fill without hovering; current row = official selected fill',
+  )
+  // The retired scheme tinted WHITE into light surfaces (invisible on a white
+  // sidebar) and BLACK into dark ones — neither may come back for rows.
+  assert.doesNotMatch(text, /\.bw-row:hover,\.bw-row\.menu-open\{background:color-mix/)
+  assert.doesNotMatch(text, /body:not\(\[data-ds-dark-theme\]\) \.bw-row/)
+  assert.doesNotMatch(text, /\.bw-row-current\{background:color-mix\(in srgb,#/)
+  assert.doesNotMatch(text, /\.bw-rail-btn:hover\{background:color-mix/)
+  // The hero-picker rows already spoke this token — rows and picker agree now.
+  assert.match(text, /\.bw-pick-row:hover\{background:var\(--dsw-alias-interactive-bg-hover/)
+  assert.match(text, /\.bw-rail-btn:hover\{background:var\(--dsw-alias-interactive-bg-hover/)
+  // A row under a drag is always :hover-ed, so the grouping drop wash must
+  // carry the extra `.bw-row` class AND come after the hover/current fills —
+  // at equal specificity the later rule wins, otherwise the brand wash gets
+  // replaced by the neutral hover gray.
+  assert.ok(
+    text.indexOf('.bw-row.bw-drop-into-strong{') > text.indexOf('.bw-row.menu-open,.bw-row-current{'),
+    'the grouping drop wash is declared after the row fills',
+  )
+})
+
 test('group move: user renames ride renameByUser, host reorder stays optional', () => {
   const text = read('src/client.js')
   const start = text.indexOf('const submitGroupMove = (target, rawGroup) =>')

@@ -5131,24 +5131,31 @@ window.__ModuleLoader__.load({
       '.bw-drop-before::before{content:"";position:absolute;z-index:1;left:0;right:4px;top:-7px;height:12px;pointer-events:none;background:linear-gradient(55deg,transparent 0,var(--dsw-alias-state-business-primary,#5b8def) 50%,transparent 100%) 0 0/5px 7px no-repeat,linear-gradient(125deg,transparent 0,var(--dsw-alias-state-business-primary,#5b8def) 50%,transparent 100%) 0 5px/5px 7px no-repeat,linear-gradient(var(--dsw-alias-state-business-primary,#5b8def),var(--dsw-alias-state-business-primary,#5b8def)) 4px 5px/calc(100% - 4px) 2px no-repeat}',
       '.bw-drop-after::after{content:"";position:absolute;z-index:1;left:0;right:4px;bottom:-7px;height:12px;pointer-events:none;background:linear-gradient(55deg,transparent 0,var(--dsw-alias-state-business-primary,#5b8def) 50%,transparent 100%) 0 0/5px 7px no-repeat,linear-gradient(125deg,transparent 0,var(--dsw-alias-state-business-primary,#5b8def) 50%,transparent 100%) 0 5px/5px 7px no-repeat,linear-gradient(var(--dsw-alias-state-business-primary,#5b8def),var(--dsw-alias-state-business-primary,#5b8def)) 4px 5px/calc(100% - 4px) 2px no-repeat}',
       '.bw-drop-into{outline:1.5px dashed var(--dsw-alias-brand-primary,#5b8def);outline-offset:-1.5px}',
-      // Grouping drop lands on the header button / a group row: solid brand
-      // rim + a tinted wash so "this drop joins a group" reads stronger than
-      // the reorder dashes above.
-      '.bw-drop-into-strong{outline:2px solid var(--dsw-alias-brand-primary,#5b8def);outline-offset:-2px;background:color-mix(in srgb, var(--dsw-alias-brand-primary,#5b8def) 16%, transparent)}',
+
       // Session drag whose source sits in a group: a quiet dashed line at the
       // bottom of the tree says "anywhere outside a group = out of it". Kept
       // faint on purpose — the row outlines are the loud feedback.
       '.bw-root-drop-out::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;border-bottom:1px dashed var(--dsw-alias-border-secondary,rgba(230,230,230,.35));pointer-events:none}',
-      // Row hover/selection follow the background plugin's interface scheme
-      // (body[data-ds-dark-theme], flipped by dsh-any-background): dark
-      // surfaces tint BLACK — every label token is rewritten toward bright ink
-      // on dark wallpapers, so any label-derived mix still reads as white.
-      // Light surfaces keep the white mix.
-      '.bw-row:hover,.bw-row.menu-open{background:color-mix(in srgb,#000 12%,transparent)}',
-      'body:not([data-ds-dark-theme]) .bw-row:hover,body:not([data-ds-dark-theme]) .bw-row.menu-open{background:color-mix(in srgb,#fff 12%,transparent)}',
-      '',
-      '.bw-row-current{background:color-mix(in srgb,#000 18%,transparent)}',
-      'body:not([data-ds-dark-theme]) .bw-row-current{background:color-mix(in srgb,#fff 20%,transparent)}',
+      // Row hover / selection fill = the platform's interactive token. Observed
+      // 0.2.2-rc.5 contract (ui-workspace src/client/rows/Rows.module.css):
+      // `.projectRow:hover`, `.sessionRow:hover`, `.sessionRow.selected` and the
+      // menu-open rows ALL use --dsw-alias-interactive-bg-hover —
+      // rgba(38,49,72,.06) on light, rgba(255,255,255,.08) on dark.
+      // The retired scheme mixed WHITE into light surfaces (invisible on a white
+      // sidebar) and BLACK into dark ones; the token is a neutral gray that reads
+      // on both and still follows wallpaper themes (the alias is theirs to
+      // override — no hard color, invariant 14).
+      // The hover arm sits inside the media query because touch taps latch
+      // :hover; the open-menu / current arms must not (official does the same).
+      '@media (hover:hover){.bw-row:hover{background-color:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.15))}}',
+      '.bw-row.menu-open,.bw-row-current{background-color:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.15))}',
+      // Grouping drop lands on the header button / a group row: solid brand
+      // rim + a tinted wash so "this drop joins a group" reads stronger than
+      // the reorder dashes above. Declared AFTER the hover fill and with the
+      // extra `.bw-row` class on purpose: a row being dragged over is always
+      // `:hover`-ed too, and at equal specificity the later rule must win —
+      // otherwise the brand wash is replaced by the neutral hover gray.
+      '.bw-row.bw-drop-into-strong{outline:2px solid var(--dsw-alias-brand-primary,#5b8def);outline-offset:-2px;background:color-mix(in srgb, var(--dsw-alias-brand-primary,#5b8def) 16%, transparent)}',
       '',
       '.bw-row-icon{flex:none;width:16px;height:20px;display:inline-flex;align-items:center;justify-content:center;color:var(--dsw-alias-label-tertiary,#9a9a9a)}',
       '.bw-chevron{flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--dsw-alias-label-caption,#adb2b8)}',
@@ -5283,8 +5290,9 @@ window.__ModuleLoader__.load({
       '.bw-plugin-body .bw-hint{font-size:12px;color:var(--dsw-alias-label-tertiary,#9a9a9a)}',
       '.bw-rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}',
       '.bw-rail-btn{width:36px;height:36px;border:none;background:transparent;border-radius:var(--dsw-radius-sm,8px);display:grid;place-items:center;color:var(--dsw-alias-label-secondary,#b8b8b8);cursor:pointer;padding:0}',
-      '.bw-rail-btn:hover{background:color-mix(in srgb,#000 12%,transparent);color:var(--dsw-alias-label-primary,#e6e6e6)}',
-      'body:not([data-ds-dark-theme]) .bw-rail-btn:hover{background:color-mix(in srgb,#fff 12%,transparent)}',
+      // Same platform fill as the tree rows (v0.38.4): the old white/black mix
+      // was invisible on a light rail.
+      '.bw-rail-btn:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.15));color:var(--dsw-alias-label-primary,#e6e6e6)}',
       '.bw-modal-body{display:flex;flex-direction:column;gap:10px;min-width:300px;max-width:380px;box-sizing:border-box}',
       // issue #10: Modal 高度契约 — 卡片按 Modal 的 padding box 限高,超高内容滚 contentClassName 区
       // (官方 RiskConfirmation 同款范式;.dialog 为 overflow:hidden,不限高则上下被裁)
