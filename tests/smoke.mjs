@@ -1364,35 +1364,39 @@ test('group move: the retired header "New group" button (v0.36.2) and its two su
   assert.match(text, /if \(f\.kind === 'ws'\) \{ foldWorkspace\(f\.workspace\); continue \}/)
 })
 
-test('row hover fill: platform interactive token, not a white/black mix', () => {
+test('row hover / selection: hairline border on hover, fill only on the selected row', () => {
   const text = read('src/client.js')
-  // v0.38.4: hovering a folder / workspace / session row paints the SAME fill
-  // the official rows use (0.2.2-rc.5 ui-workspace Rows.module.css:
-  // .projectRow:hover, .sessionRow:hover, .sessionRow.selected,
-  // .sessionRow.menuOpen => --dsw-alias-interactive-bg-hover).
+  // v0.38.5 (user: 「鼠标滑过的时候还没点击的情况下改成一个灰色的边框就行了,不用
+  // 背景整体变化」/「上面一层目录就不用变灰了,就当前选中的变灰就行」): hover
+  // paints a 1px INSET hairline (box-shadow, so the fixed row height is
+  // untouched) instead of a fill, and only the selected row fills.
   assert.match(
     text,
-    /@media \(hover:hover\)\{\.bw-row:hover\{background-color:var\(--dsw-alias-interactive-bg-hover,rgba\(127,127,127,\.15\)\)\}\}/,
-    'row hover rides the platform interactive fill inside the hover media query',
+    /@media \(hover:hover\)\{\.bw-row:hover\{box-shadow:inset 0 0 0 1px var\(--dsw-alias-border-l4,rgba\(127,127,127,\.4\)\)\}\}/,
+    'row hover = inset gray hairline inside the hover media query',
   )
+  assert.doesNotMatch(text, /@media \(hover:hover\)\{\.bw-row:hover\{background/, 'hover must NOT fill the row')
   assert.match(
     text,
     /\.bw-row\.menu-open,\.bw-row-current\{background-color:var\(--dsw-alias-interactive-bg-hover,rgba\(127,127,127,\.15\)\)\}/,
-    'the open-menu row keeps the fill without hovering; current row = official selected fill',
+    'the open-menu row keeps the fill without hovering; the selected row fills (official selected token)',
   )
+  // Only the SELECTED row fills: a workspace row that merely contains the
+  // current session must not carry `bw-row-current` (its glyph stays brand blue
+  // via `bw-folder-active`, which is not a background).
+  assert.doesNotMatch(text, /'bw-container-row', currentInside && 'bw-row-current'/, 'the containing ancestor row never fills')
+  assert.match(text, /'bw-session-row', current && 'bw-row-current'/, 'the selected session row still fills')
   // The retired scheme tinted WHITE into light surfaces (invisible on a white
   // sidebar) and BLACK into dark ones — neither may come back for rows.
   assert.doesNotMatch(text, /\.bw-row:hover,\.bw-row\.menu-open\{background:color-mix/)
   assert.doesNotMatch(text, /body:not\(\[data-ds-dark-theme\]\) \.bw-row/)
   assert.doesNotMatch(text, /\.bw-row-current\{background:color-mix\(in srgb,#/)
   assert.doesNotMatch(text, /\.bw-rail-btn:hover\{background:color-mix/)
-  // The hero-picker rows already spoke this token — rows and picker agree now.
+  // The hero-picker rows are menu rows — they keep the official fill.
   assert.match(text, /\.bw-pick-row:hover\{background:var\(--dsw-alias-interactive-bg-hover/)
   assert.match(text, /\.bw-rail-btn:hover\{background:var\(--dsw-alias-interactive-bg-hover/)
-  // A row under a drag is always :hover-ed, so the grouping drop wash must
-  // carry the extra `.bw-row` class AND come after the hover/current fills —
-  // at equal specificity the later rule wins, otherwise the brand wash gets
-  // replaced by the neutral hover gray.
+  // A grouping drop onto the selected row must still show the brand wash, so
+  // the wash carries the extra `.bw-row` class and comes after the fills.
   assert.ok(
     text.indexOf('.bw-row.bw-drop-into-strong{') > text.indexOf('.bw-row.menu-open,.bw-row-current{'),
     'the grouping drop wash is declared after the row fills',

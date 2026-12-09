@@ -5136,25 +5136,25 @@ window.__ModuleLoader__.load({
       // bottom of the tree says "anywhere outside a group = out of it". Kept
       // faint on purpose — the row outlines are the loud feedback.
       '.bw-root-drop-out::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;border-bottom:1px dashed var(--dsw-alias-border-secondary,rgba(230,230,230,.35));pointer-events:none}',
-      // Row hover / selection fill = the platform's interactive token. Observed
-      // 0.2.2-rc.5 contract (ui-workspace src/client/rows/Rows.module.css):
-      // `.projectRow:hover`, `.sessionRow:hover`, `.sessionRow.selected` and the
-      // menu-open rows ALL use --dsw-alias-interactive-bg-hover —
-      // rgba(38,49,72,.06) on light, rgba(255,255,255,.08) on dark.
-      // The retired scheme mixed WHITE into light surfaces (invisible on a white
-      // sidebar) and BLACK into dark ones; the token is a neutral gray that reads
-      // on both and still follows wallpaper themes (the alias is theirs to
-      // override — no hard color, invariant 14).
-      // The hover arm sits inside the media query because touch taps latch
-      // :hover; the open-menu / current arms must not (official does the same).
-      '@media (hover:hover){.bw-row:hover{background-color:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.15))}}',
+      // Row hover paints a hairline gray BORDER, not a fill (v0.38.5 — user:
+      // 「鼠标滑过的时候还没点击的情况下改成一个灰色的边框就行了,不用背景整体变化」).
+      // An inset box-shadow keeps the row's fixed height (a real border would
+      // add 2px and make the list jitter on every hover) and leaves the
+      // `background` slot free for the selected row and the grouping drop wash.
+      // `outline` is unusable here — the drag affordances already own it.
+      '@media (hover:hover){.bw-row:hover{box-shadow:inset 0 0 0 1px var(--dsw-alias-border-l4,rgba(127,127,127,.4))}}',
+      // Only the SELECTED row fills — official selected semantics
+      // (0.2.2-rc.5 ui-workspace Rows.module.css `.sessionRow.selected`), same
+      // token: rgba(38,49,72,.06) light / rgba(255,255,255,.08) dark. A row whose
+      // dropdown is open keeps that fill too. Ancestor rows that merely *contain*
+      // the current session no longer fill (v0.38.5 — 「上面一层目录就不用变灰了,
+      // 就当前选中的变灰就行」); their glyph stays brand blue.
       '.bw-row.menu-open,.bw-row-current{background-color:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.15))}',
       // Grouping drop lands on the header button / a group row: solid brand
       // rim + a tinted wash so "this drop joins a group" reads stronger than
-      // the reorder dashes above. Declared AFTER the hover fill and with the
-      // extra `.bw-row` class on purpose: a row being dragged over is always
-      // `:hover`-ed too, and at equal specificity the later rule must win —
-      // otherwise the brand wash is replaced by the neutral hover gray.
+      // the reorder dashes above. Declared AFTER the fills and with the extra
+      // `.bw-row` class so it out-specifies `.bw-row-current` — dropping onto
+      // the selected row must still show the wash.
       '.bw-row.bw-drop-into-strong{outline:2px solid var(--dsw-alias-brand-primary,#5b8def);outline-offset:-2px;background:color-mix(in srgb, var(--dsw-alias-brand-primary,#5b8def) 16%, transparent)}',
       '',
       '.bw-row-icon{flex:none;width:16px;height:20px;display:inline-flex;align-items:center;justify-content:center;color:var(--dsw-alias-label-tertiary,#9a9a9a)}',
@@ -6602,7 +6602,7 @@ window.__ModuleLoader__.load({
         ? E(PulseGlow, { state: pulse, color: pulseColor }, iconEl || (typeof ui.StateDot === 'function' ? E(ui.StateDot, { state: pulse, size: 10 }) : null))
         : iconEl
       let row = E('div', {
-        className: cls('bw-row', 'bw-container-row', currentInside && 'bw-row-current', menuOpen && 'menu-open', dropHalf === 'before' && 'bw-drop-before', dropHalf === 'after' && 'bw-drop-after', dropInto && 'bw-drop-into', dropInto && 'bw-drop-into-strong'),
+        className: cls('bw-row', 'bw-container-row', menuOpen && 'menu-open', dropHalf === 'before' && 'bw-drop-before', dropHalf === 'after' && 'bw-drop-after', dropInto && 'bw-drop-into', dropInto && 'bw-drop-into-strong'),
         'data-row-key': dataRowKey,
         style: { '--bw-indent': (depth * 12) + 'px', ...(custStyle || {}), ...(pulseColor ? { '--bw-pulse-color': pulseColor } : null) },
         onClick: onToggle,
