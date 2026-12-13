@@ -569,7 +569,7 @@ test('appearance: stroke ships OFF (v0.31.0, legacy ON preserved), gray color de
   // Fresh installs never hydrate: createViewStore's init bakes the shipped
   // default (stroke OFF) into prefs.appearance, and the baked literal must
   // stay in lockstep with DEFAULT_APPEARANCE.
-  const initPrefs = /prefs: \{ compactChains: true, sessionLimit: 0, appearance: \{([^}]*)\}/.exec(text)
+  const initPrefs = /prefs: \{ compactChains: true, sessionLimit: 5, appearance: \{([^}]*)\}/.exec(text)
   assert.ok(initPrefs, 'init must bake an appearance record for fresh installs')
   const baked = {}
   for (const pair of initPrefs[1].matchAll(/(\w+): ('[^']*'|[^,}]+)/g)) baked[pair[1]] = String(pair[2]).replace(/^'|'$/g, '')
@@ -683,10 +683,13 @@ test('customize: per-state pulse rides the render chain with recurse threading (
   // inherited pick through; disk-sub levels under a workspace inherit too.
   assert.equal((text.match(/const childPulse = ownPulse && ownPulse\.recurse \? ownPulse : inheritedPulse/g) || []).length, 2,
     'both folder branches compute the subtree pick')
-  assert.match(text, /renderPlainFolder\(child, depth \+ 1, allowPg, childPulse\)/)
-  assert.match(text, /renderWorkspaceEntry\(\{ workspace \}, depth \+ 1, wsPulseOf\(workspace\), allowPg, childPulse\)/)
-  assert.match(text, /renderLevelRows\(workspace\.sub, depth \+ 1, inheritedPulse\)/,
-    'a workspace passes the inherited pick to its disk-sub level')
+  // v0.38.6: the folder branches hand their children to the shared quota
+  // renderer, which forwards the pick unchanged (see the listing-quota test).
+  assert.match(text, /renderContainerChildren\(node, depth \+ 1, true, childPulse, idPath\)/)
+  assert.match(text, /renderContainerChildren\(node, depth \+ 1, allowPg, childPulse, idPath\)/)
+  assert.match(text, /renderWorkspaceEntry\(\{ workspace: kid\.item \}, depth, wsPulseOf\(kid\.item\), allowPg, childPulse\)/)
+  assert.match(text, /renderLevelRows\(workspace\.sub, depth \+ 1, inheritedPulse, 'sub:' \+ workspace\.workspaceId\)/,
+    'a workspace passes the inherited pick — and its own limit key — to its disk-sub level')
   // Dialog wiring: seeding normalizes (legacy strings included), the reducer
   // carries the pick object forward, "follow status everywhere" commits absent.
   assert.match(text, /pulse: normalizePulseDraft\(seed && seed\.pulse\)/,
@@ -981,7 +984,8 @@ test('view options: group/order menu + the two slash toggles (0.13.0)', () => {
   assert.match(text, /setWorkspaceGroupMode: \(d, value\)/)
   assert.match(text, /setUngroupedOpen: \(d, value\)/)
   // v0.31.0: init bakes prefs.appearance (stroke ships OFF) for fresh installs.
-  assert.match(text, /prefs: \{ compactChains: true, sessionLimit: 0, appearance: \{ color: '', glow: 0, weight: 0, shadow: false, stroke: false, strokeWidth: 1, strokeColor: '#808080' \} \}/)
+  // v0.38.6: the listing quota ships at 5 (was 0 = unlimited).
+  assert.match(text, /prefs: \{ compactChains: true, sessionLimit: 5, appearance: \{ color: '', glow: 0, weight: 0, shadow: false, stroke: false, strokeWidth: 1, strokeColor: '#808080' \} \}/)
   assert.match(text, /useStore\(s => s\.ungroupedOpen\) !== false/)
   for (const action of ['setGroupBy', 'setOrderBy', 'setSessionTitleSlash', 'setWorkspaceTitleSlash']) {
     assert.ok(text.includes(action + ': (d, value)'), 'store action ' + action)
@@ -1282,12 +1286,66 @@ test('issue round: exports fix, icon pick, ungrouped fold, tri-state, quota (v0.
   assert.match(text, /const SESSION_ATTENTION_WINDOW = 50/)
   assert.match(text, /row\.pending \|\| row\.completed \|\| row\.id === currentId/)
   assert.match(text, /limitSessionsForRender\(full, searching \? 0 : sessionLimit, limitLifted\[workspace\.workspaceId\], currentId\)/)
-  assert.match(text, /t\('sessions\.expand', \{ n: limited\.hidden \}\)/)
+  // v0.38.6: one shared "more" row for BOTH lists (sessions and container
+  // children) — the legacy sessions.expand copy is retired in favour of it.
+  assert.match(text, /t\('rows\.more', \{ n: limited\.hidden \}\)/)
   // v0.36.2: search renders the FULL session record under a matched
   // workspace — the pruner (searchSessionNode) is gone, a title-matched
   // project no longer shows zero sessions.
   assert.doesNotMatch(text, /const searchSessionNode|searchSessionNode\(/, 'the session pruner must not come back')
   assert.match(text, /for \(const s of node\.sessions\) out\.push\(renderSessionRow\(s, depth, workspaceId\)\)/)
+})
+
+/**
+ * Progressive listing ON BY DEFAULT + container children (v0.38.6, user:
+ * 「文件夹下面的子目录或者子会话大于5个则默认展示最新的五个…增加一个more的
+ * 按钮查看更多」). The quota shipped since v0.21.0 but OFF, so nothing was ever
+ * capped; the default became 5, and a folder's own children (sub-folders AND
+ * workspaces) now ride the same quota as the session lists.
+ */
+test('listing quota: 5 by default, containers capped, one "more" row', () => {
+  const text = read('src/client.js')
+  // The default + the generation-aware read: an explicit pick (marker written
+  // by setPref) wins, an absent marker means "never touched" ⇒ 5. Old
+  // snapshots persisted 0 from init, which must NOT read as "unlimited".
+  assert.match(text, /const DEFAULT_SESSION_LIMIT = 5/)
+  assert.match(text, /const sessionLimitOf = \(prefs\) => \{/)
+  assert.match(text, /if \(p\.sessionLimitSet !== true\) return DEFAULT_SESSION_LIMIT/)
+  assert.match(text, /const raw = Math\.floor\(Number\(p\.sessionLimit\)\)/)
+  assert.match(text, /return Number\.isFinite\(raw\) && raw > 0 \? Math\.min\(raw, 500\) : 0/)
+  // Both surfaces read through it (the browser tree and the settings card).
+  assert.match(text, /const sessionLimit = sessionLimitOf\(prefs\)/)
+  assert.match(text, /const sessionLimit = sessionLimitOf\(prefsMap\)/)
+  assert.doesNotMatch(text, /Math\.floor\(Number\(prefs\.sessionLimit\)\)|Math\.floor\(Number\(prefsMap\.sessionLimit\)\)/,
+    'no surface may read the raw key — the default would be lost')
+  // An explicit pick pins itself, otherwise the user could never keep "All".
+  assert.match(text, /if \(key === 'sessionLimit'\) d\.prefs\.sessionLimitSet = true/)
+  // Container children: same quota, same one-click lift, search bypasses.
+  assert.match(text, /const capChildren = \(key, entries, keepOf\) => \{/)
+  assert.match(text, /if \(searching \|\| !sessionLimit \|\| limitLifted\[key\]\) return \{ entries, hidden: 0 \}/)
+  assert.match(text, /else if \(counted < sessionLimit\) \{ visible\.push\(entry\); counted \+= 1 \}/)
+  assert.match(text, /return \{ entries: visible, hidden: folded\.length \}/)
+  // The entry holding the current session is never folded and never counted —
+  // same discipline as the session quota, so 定位当前会话 always finds a row.
+  assert.match(text, /const kidHoldsCurrent = \(kid\) => \(kid\.kind === 'folder' \? subHasCurrent\(kid\.item\) : wsHasCurrent\(kid\.item\)\)/)
+  assert.match(text, /const kept = keepOf \? keepOf\(entry\) === true : false/)
+  assert.match(text, /capChildren\(key, kids, kidHoldsCurrent\)/)
+  assert.match(text, /capChildren\(limitKey, entries, kidHoldsCurrent\)/)
+  assert.match(text, /const moreChildrenRow = \(key, depth, hidden\) => E\('button', \{/, 'the more row is a real button')
+  assert.match(text, /className: 'bw-row bw-overflow-row'/)
+  assert.match(text, /t\('rows\.more', \{ n: hidden \}\)/)
+  assert.match(text, /onClick: \(\) => setLimitLifted\(\(current\) => \(\{ \.\.\.current, \[key\]: true \}\)\)/)
+  // Folders come first, then workspaces — the shipped order — and the flag
+  // keeps a workspace row's project-group menu entry (allowPg) intact.
+  assert.match(text, /for \(const folder of node\.folders\) kids\.push\(\{ kind: 'folder', item: folder \}\)/)
+  assert.match(text, /for \(const workspace of node\.workspaces\) kids\.push\(\{ kind: 'ws', item: workspace \}\)/)
+  assert.match(text, /const key = 'children:' \+ idPath/)
+  // The settings control still offers the four states (0 = unlimited).
+  assert.match(text, /\[\[0, t\('settings\.sessionLimit\.all'\)\], \[5, '5'\], \[10, '10'\], \[25, '25'\]\]/)
+  // i18n: the new key exists in every dictionary (key-set equality is asserted
+  // elsewhere; this pins the specific key the more row reads).
+  const more = (text.match(/'rows\.more':/g) || []).length
+  assert.equal(more, 21, 'rows.more exists in all 21 dictionaries')
 })
 
 /**

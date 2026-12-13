@@ -65,6 +65,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "仅名称",
       'group.ungrouped': '未分组',
       'sessions.expand': '展开 {n} 个会话',
+      'rows.more': "更多 {n} 项",
       'sessions.collapse': '收起',
       'time.now': '刚刚',
       'time.minutes': '{n} 分钟',
@@ -143,9 +144,9 @@ window.__ModuleLoader__.load({
       'settings.showCount.hint': '官方侧栏已移除工作区行尾的会话计数;开启后在本插件行尾恢复显示(悬停时让位给操作按钮)。默认关闭。',
       'settings.workspaceGroup': "工作区分组",
       'settings.workspaceGroup.hint': "磁盘目录 = 只按官方文件夹(磁盘目录)嵌套;磁盘 + 名称 = 在磁盘层之上再按标题里的 / 分组;仅名称 = 只按标题里的 / 分组,完全不理会磁盘目录的嵌套关系。旧版本的开关状态会自动迁移。",
-      'settings.sessionLimit': "展开时显示会话数",
+      'settings.sessionLimit': "展开时显示的条目数",
       'settings.sessionLimit.all': "全部",
-      'settings.sessionLimit.hint': "展开工作区时先只显示最近的部分会话,其余收进「展开 {n} 个会话」一行,点击展开该组全部;置顶、进行中和等待你的会话始终显示。全部 = 不限量(默认)。",
+      'settings.sessionLimit.hint': "展开文件夹或工作区时先只显示前几项,其余收进「更多 {n} 项」一行,点击展开该处全部;置顶、进行中和等待你的会话始终显示。全部 = 不限量。",
       'settings.graft.title': "自动标题保留分组前缀",
       'settings.graft.hint': "「随对话更新的标题」实验功能会把会话改名成不带「/」分组的新名字,分组会因此丢失。开启后本插件视图保留原「/」前缀、只替换最后一段(如 A/xxx 自动变成 A/yyyy)。手动重命名不受影响。默认开启。",
       'settings.rowActions': "会话行悬停按钮",
@@ -257,6 +258,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Names only",
       'group.ungrouped': 'Ungrouped',
       'sessions.expand': 'Show {n} more sessions',
+      'rows.more': "Show {n} more",
       'sessions.collapse': 'Collapse',
       'time.now': 'now',
       'time.minutes': '{n}min',
@@ -335,9 +337,9 @@ window.__ModuleLoader__.load({
       'settings.showCount.hint': 'The shipped sidebar retired the per-workspace session count; turn this on to restore it at the row tail (it yields to the row actions on hover). Off by default.',
       'settings.workspaceGroup': "Workspace grouping",
       'settings.workspaceGroup.hint': "Disk folders: nest only by the official folders (disk directories). Disk + names: layer slash-name groups on top of the disk tree. Names only: group purely by slashes in titles and ignore disk nesting entirely. A previous version's switch state migrates automatically.",
-      'settings.sessionLimit': "Sessions shown when expanded",
+      'settings.sessionLimit': "Entries shown when expanded",
       'settings.sessionLimit.all': "All",
-      'settings.sessionLimit.hint': "An expanded workspace first shows only its most recent sessions, the rest behind one Show-more row; pinned, running and waiting-for-you sessions always stay visible. All = no limit (default).",
+      'settings.sessionLimit.hint': "An expanded folder or workspace first shows only its first entries, the rest behind one more row; pinned, running and waiting-for-you sessions always stay visible. All = no limit.",
       'settings.graft.title': "Auto titles keep the group prefix",
       'settings.graft.hint': "The 'titles that follow the conversation' experiment renames sessions to names without the '/' group, which dissolves the grouping. On, this view keeps the original '/' prefix and swaps only the last segment (A/xxx becomes A/yyyy). Manual renames are unaffected. On by default.",
       'settings.rowActions': "Session row hover buttons",
@@ -457,6 +459,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "الأسماء فقط",
         'group.ungrouped': 'بلا مجموعة',
         'sessions.expand': 'عرض {n} جلسات إضافية',
+        'rows.more': "عرض {n} إضافية",
         'sessions.collapse': 'طيّ',
         'time.now': 'الآن',
         'time.minutes': '{n} دقيقة',
@@ -535,9 +538,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'أزال الشريط الجانبي الرسمي عدّاد الجلسات لكل مساحة عمل؛ فعّله لإعادته في نهاية الصف (يتنازل لأزرار الصف عند التحويم). معطّل افتراضياً.',
         'settings.workspaceGroup': "تجميع مساحات العمل",
         'settings.workspaceGroup.hint': "مجلدات القرص: التداخل حسب المجلدات الرسمية (أدلة القرص) فقط. القرص + الأسماء: إضافة مجموعات الأسماء بشرطة مائلة فوق شجرة القرص. الأسماء فقط: التجميع بحسب الشرطة المائلة في العناوين وتجاهل تداخل القرص تماماً. تُنقل حالة مفتاح الإصدار السابق تلقائياً.",
-        'settings.sessionLimit': "عدد الجلسات عند التوسيع",
+        'settings.sessionLimit': "العناصر المعروضة عند التوسيع",
         'settings.sessionLimit.all': "الكل",
-        'settings.sessionLimit.hint': "تعرض مساحة العمل الموسعة أحدث الجلسات أولاً، والبقية خلف سطر عرض المزيد؛ الجلسات المثبتة والجارية والمنتظرة لك تبقى مرئية دائماً. الكل = بلا حد (افتراضي).",
+        'settings.sessionLimit.hint': "يعرض المجلد أو مساحة العمل الموسعة العناصر الأولى فقط، والبقية خلف سطر «مزيد»؛ تبقى الجلسات المثبتة والجارية والمنتظرة لك مرئية دائماً. الكل = بلا حد.",
         'settings.graft.title': "عناوين تلقائية تحتفظ ببادئة المجموعة",
         'settings.graft.hint': "تجربة 'العناوين التي تتبع المحادثة' تعيد تسمية الجلسات بأسماء بدون مجموعة '/'، فيختفي التقسيم. عند التفعيل يحتفظ هذا العرض بالبادئة الأصلية ويستبدل المقطع الأخير فقط (A/xxx يصبح A/yyyy). إعادة التسمية اليدوية لا تتأثر. مفعّل افتراضيًا.",
         'settings.rowActions': "أزرار تمرير سطر الجلسة",
@@ -649,6 +652,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Nur Namen",
         'group.ungrouped': 'Ohne Gruppe',
         'sessions.expand': '{n} Sitzungen einblenden',
+        'rows.more': "Noch {n} anzeigen",
         'sessions.collapse': 'Einklappen',
         'time.now': 'gerade eben',
         'time.minutes': '{n} Min.',
@@ -727,9 +731,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'Die offizielle Seitenleiste hat den Sitzungszähler entfernt; schalte ihn hier wieder ein (er weicht beim Hover den Zeilenaktionen). Standardmäßig aus.',
         'settings.workspaceGroup': "Arbeitsbereich-Gruppierung",
         'settings.workspaceGroup.hint': "Ordner: verschachtelt nur nach den offiziellen Ordnern (Festplattenpfade). Ordner + Namen: schichtet Namensgruppen über den Ordnerbaum. Nur Namen: gruppiert rein nach Schrägstrichen im Titel und ignoriert die Festplatten-Verschachtelung. Ein früherer Schalterzustand wandert automatisch mit.",
-        'settings.sessionLimit': "Sitzungen beim Aufklappen",
+        'settings.sessionLimit': "Einträge beim Aufklappen",
         'settings.sessionLimit.all': "Alle",
-        'settings.sessionLimit.hint': "Ein aufgeklappter Arbeitsbereich zeigt zuerst nur die neuesten Sitzungen, der Rest hinter einer Mehr-anzeigen-Zeile; angeheftete, laufende und auf Sie wartende Sitzungen bleiben immer sichtbar. Alle = unbegrenzt (Standard).",
+        'settings.sessionLimit.hint': "Ein aufgeklappter Ordner oder Arbeitsbereich zeigt zuerst nur seine ersten Einträge, der Rest liegt hinter einer Mehr-Zeile; angeheftete, laufende und auf Sie wartende Sitzungen bleiben immer sichtbar. Alle = unbegrenzt.",
         'settings.graft.title': "Automatische Titel behalten den Gruppenpräfix",
         'settings.graft.hint': "Das Experiment 'Titel, die der Unterhaltung folgen' benennt Sitzungen ohne '/'-Gruppe um, wodurch die Gruppierung verloren geht. Aktiv behält diese Ansicht den ursprünglichen Präfix und tauscht nur das letzte Segment (A/xxx wird A/yyyy). Manuelle Umbenennungen sind nicht betroffen. Standardmäßig aktiv.",
         'settings.rowActions': "Sitzungszeilen-Schnellknöpfe",
@@ -841,6 +845,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Noms seuls",
         'group.ungrouped': 'Sans groupe',
         'sessions.expand': 'Afficher {n} sessions',
+        'rows.more': "Afficher {n} de plus",
         'sessions.collapse': 'Réduire',
         'time.now': 'à l\'instant',
         'time.minutes': '{n} min',
@@ -919,9 +924,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'La barre officielle a retiré le compteur de sessions ; réactivez-le ici (il s\'efface devant les actions au survol). Désactivé par défaut.',
         'settings.workspaceGroup': "Regroupement des espaces",
         'settings.workspaceGroup.hint': "Dossiers disque : imbrique uniquement selon les dossiers officiels (répertoires disque). Disque + noms : ajoute les groupes de noms par barre oblique au-dessus de l’arborescence disque. Noms seuls : regroupe uniquement par barre oblique dans les titres et ignore l’imbrication disque. L’état de l’ancien interrupteur migre automatiquement.",
-        'settings.sessionLimit': "Sessions affichées à l’ouverture",
+        'settings.sessionLimit': "Éléments affichés à l’ouverture",
         'settings.sessionLimit.all': "Tout",
-        'settings.sessionLimit.hint': "Un espace ouvert montre d’abord ses sessions les plus récentes, le reste derrière une ligne afficher-plus ; les sessions épinglées, en cours et en attente restent toujours visibles. Tout = sans limite (par défaut).",
+        'settings.sessionLimit.hint': "Un dossier ou un espace ouvert n’affiche d’abord que ses premiers éléments, le reste derrière une ligne afficher-plus ; les sessions épinglées, en cours et en attente restent toujours visibles. Tout = sans limite.",
         'settings.graft.title': "Les titres automatiques gardent le préfixe de groupe",
         'settings.graft.hint': "L'expérience 'titres qui suivent la conversation' renomme les sessions sans le groupe '/', ce qui dissout le groupement. Activé, cette vue conserve le préfixe d'origine et ne remplace que le dernier segment (A/xxx devient A/yyyy). Les renommages manuels ne sont pas affectés. Activé par défaut.",
         'settings.rowActions': "Boutons de survol des sessions",
@@ -1033,6 +1038,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "केवल नाम",
         'group.ungrouped': 'बिना समूह',
         'sessions.expand': '{n} सत्र दिखाएँ',
+        'rows.more': "{n} और दिखाएँ",
         'sessions.collapse': 'समेटें',
         'time.now': 'अभी-अभी',
         'time.minutes': '{n} मिनट',
@@ -1111,9 +1117,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'आधिकारिक साइडबार ने सेशन गिनती हटा दी; इसे पंक्ति के अंत में वापस लाने के लिए चालू करें (होवर पर पंक्ति क्रियाओं को जगह देता है)। डिफ़ॉल्ट रूप से बंद।',
         'settings.workspaceGroup': "वर्कस्पेस समूहीकरण",
         'settings.workspaceGroup.hint': "डिस्क फ़ोल्डर: केवल आधिकारिक फ़ोल्डर (डिस्क निर्देशिका) से नेस्ट। डिस्क + नाम: डिस्क ट्री के ऊपर स्लैश नाम समूह जोड़ता है। केवल नाम: केवल शीर्षक के स्लैश से समूहित करता है, डिस्क नेस्टिंग की अनदेखी करता है। पुराने स्विच की स्थिति स्वतः माइग्रेट होती है।",
-        'settings.sessionLimit': "विस्तार पर दिखने वाले सेशन",
+        'settings.sessionLimit': "विस्तार पर दिखने वाले आइटम",
         'settings.sessionLimit.all': "सभी",
-        'settings.sessionLimit.hint': "विस्तारित वर्कस्पेस पहले केवल हाल के सेशन दिखाता है, बाकी एक और-दिखाएँ पंक्ति के पीछे; पिन, चल रहे और आपकी प्रतीक्षा में सेशन सदा दिखते हैं। सभी = असीमित (डिफ़ॉल्ट)।",
+        'settings.sessionLimit.hint': "विस्तारित फ़ोल्डर या वर्कस्पेस पहले केवल शुरुआती आइटम दिखाता है, बाकी एक और-दिखाएँ पंक्ति के पीछे; पिन किए गए, चल रहे और आपकी प्रतीक्षा में सेशन सदा दिखते हैं। सभी = असीमित।",
         'settings.graft.title': "स्वतः शीर्षक समूह उपसर्ग रखते हैं",
         'settings.graft.hint': "'बातचीत के अनुसार शीर्षक' प्रयोग सत्रों का नाम बिना '/' समूह के बदल देता है, जिससे समूहन टूट जाता है। चालू होने पर यह दृश्य मूल उपसर्ग रखता है और केवल अंतिम खंड बदलता है (A/xxx → A/yyyy)। मैन्युअल नाम बदलना प्रभावित नहीं होता। डिफ़ॉल्ट रूप से चालू।",
         'settings.rowActions': "सेशन पंक्ति होवर बटन",
@@ -1225,6 +1231,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Hanya nama",
         'group.ungrouped': 'Tanpa grup',
         'sessions.expand': 'Tampilkan {n} sesi',
+        'rows.more': "Tampilkan {n} lagi",
         'sessions.collapse': 'Ciutkan',
         'time.now': 'baru saja',
         'time.minutes': '{n} mnt',
@@ -1303,9 +1310,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'Bilah samping resmi menghapus hitungan sesi; aktifkan untuk menampilkannya lagi di ujung baris (memberi tempat untuk tombol baris saat hover). Mati secara bawaan.',
         'settings.workspaceGroup': "Pengelompokan ruang kerja",
         'settings.workspaceGroup.hint': "Folder disk: bersarang hanya mengikuti folder resmi (direktori disk). Disk + nama: menambahkan grup nama garis miring di atas pohon disk. Hanya nama: mengelompokkan murni dari garis miring pada judul dan mengabaikan struktur disk. Status sakelar versi lama bermigrasi otomatis.",
-        'settings.sessionLimit': "Sesi saat dibuka",
+        'settings.sessionLimit': "Item saat dibuka",
         'settings.sessionLimit.all': "Semua",
-        'settings.sessionLimit.hint': "Ruang kerja yang dibuka pertama menampilkan sesi terbaru, sisanya di balik satu baris tampilkan-lebih; sesi pin, berjalan, dan menunggu Anda selalu terlihat. Semua = tanpa batas (bawaan).",
+        'settings.sessionLimit.hint': "Folder atau ruang kerja yang dibuka hanya menampilkan item pertama, sisanya di balik satu baris tampilkan-lebih; sesi pin, berjalan, dan menunggu Anda selalu terlihat. Semua = tanpa batas.",
         'settings.graft.title': "Judul otomatis mempertahankan awalan grup",
         'settings.graft.hint': "Eksperimen 'judul yang mengikuti percakapan' mengganti nama sesi tanpa grup '/', sehingga pengelompokan hilang. Saat aktif, tampilan ini mempertahankan awalan asli dan hanya mengganti segmen terakhir (A/xxx menjadi A/yyyy). Penggantian nama manual tidak terpengaruh. Aktif secara bawaan.",
         'settings.rowActions': "Tombol hover baris sesi",
@@ -1417,6 +1424,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Solo nomi",
         'group.ungrouped': 'Senza gruppo',
         'sessions.expand': 'Mostra {n} sessioni',
+        'rows.more': "Mostra altri {n}",
         'sessions.collapse': 'Comprimi',
         'time.now': 'adesso',
         'time.minutes': '{n} min',
@@ -1495,9 +1503,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'La barra ufficiale ha rimosso il conteggio sessioni; attivalo per ripristinarlo in coda alla riga (cede ai pulsanti della riga al passaggio del mouse). Disattivato per impostazione predefinita.',
         'settings.workspaceGroup': "Raggruppamento aree di lavoro",
         'settings.workspaceGroup.hint': "Cartelle disco: annida solo secondo le cartelle ufficiali (directory disco). Disco + nomi: aggiunge gruppi di nomi per barra obliqua sopra l’albero disco. Solo nomi: raggruppa solo per barra obliqua nei titoli ignorando l’annidamento disco. Lo stato del vecchio interruttore migra automaticamente.",
-        'settings.sessionLimit': "Sessioni mostrate all’apertura",
+        'settings.sessionLimit': "Elementi mostrati all’apertura",
         'settings.sessionLimit.all': "Tutte",
-        'settings.sessionLimit.hint': "Un’area aperta mostra prima le sessioni più recenti, il resto dietro una riga mostra-altro; sessioni fissate, in corso e in attesa restano sempre visibili. Tutte = senza limiti (predefinito).",
+        'settings.sessionLimit.hint': "Una cartella o un’area aperta mostra prima i suoi primi elementi, il resto dietro una riga mostra-altro; le sessioni fissate, in corso e in attesa restano sempre visibili. Tutte = senza limiti.",
         'settings.graft.title': "I titoli automatici conservano il prefisso del gruppo",
         'settings.graft.hint': "L'esperimento 'titoli che seguono la conversazione' rinomina le sessioni senza il gruppo '/', sciogliendo il raggruppamento. Attivo, questa vista conserva il prefisso originale e sostituisce solo l'ultimo segmento (A/xxx diventa A/yyyy). Le rinomine manuali non sono influenzate. Attivo per impostazione predefinita.",
         'settings.rowActions': "Pulsanti al passaggio della sessione",
@@ -1609,6 +1617,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "名前のみ",
         'group.ungrouped': '未分類',
         'sessions.expand': '{n} 件のセッションを展開',
+        'rows.more': "さらに {n} 件表示",
         'sessions.collapse': '折りたたむ',
         'time.now': 'たった今',
         'time.minutes': '{n} 分',
@@ -1687,9 +1696,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': '公式サイドバーはワークスペース行のセッション数を廃止しました。オンにすると行末に再表示します(ホバー時は操作ボタンに譲ります)。既定はオフ。',
         'settings.workspaceGroup': "ワークスペースのグループ化",
         'settings.workspaceGroup.hint': "フォルダー:公式フォルダー(ディスク ディレクトリ)のみで階層化。フォルダー + 名前:ディスク ツリーに加えてタイトルのスラッシュでもグループ化。名前のみ:タイトルのスラッシュだけでグループ化し、ディスクの階層は無視。旧バージョンのスイッチ状態は自動的に引き継がれます。",
-        'settings.sessionLimit': "展開時に表示するセッション数",
+        'settings.sessionLimit': "展開時に表示する項目数",
         'settings.sessionLimit.all': "すべて",
-        'settings.sessionLimit.hint': "展開したワークスペースは最近のセッションを先に表示し、残りは「さらに表示」行の後ろに収まります。ピン留め・実行中・対応待ちのセッションは常に表示。すべて = 無制限(既定)。",
+        'settings.sessionLimit.hint': "フォルダやワークスペースを展開したときは先頭の項目だけを表示し、残りは「さらに表示」行の後ろにまとめます。ピン留め・実行中・対応待ちのセッションは常に表示されます。すべて = 無制限。",
         'settings.graft.title': "自動タイトルはグループ接頭辞を保持",
         'settings.graft.hint': "「会話に合わせて更新されるタイトル」実験機能は「/」グループなしの名前にセッションを改名するため、グルーピングが失われます。オンにすると、このビューは元の「/」接頭辞を保持し最終セグメントだけを差し替えます(A/xxx → A/yyyy)。手動リネームには影響しません。デフォルトでオン。",
         'settings.rowActions': "セッション行のホバーボタン",
@@ -1801,6 +1810,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "이름만",
         'group.ungrouped': '미분류',
         'sessions.expand': '세션 {n}개 펼치기',
+        'rows.more': "{n}개 더 보기",
         'sessions.collapse': '접기',
         'time.now': '방금',
         'time.minutes': '{n}분',
@@ -1879,9 +1889,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': '공식 사이드바는 워크스페이스 행의 세션 수를 제거했습니다. 켜면 행 끝에 다시 표시합니다(호버 시 작업 버튼에 양보). 기본값은 꺼짐입니다.',
         'settings.workspaceGroup': "작업 공간 그룹화",
         'settings.workspaceGroup.hint': "디스크 폴더: 공식 폴더(디스크 디렉터리)로만 중첩합니다. 디스크 + 이름: 디스크 트리 위에 슬래시 이름 그룹을 얹습니다. 이름만: 제목의 슬래시로만 그룹화하고 디스크 중첩은 무시합니다. 이전 버전 스위치 상태는 자동으로 이전됩니다.",
-        'settings.sessionLimit': "펼칠 때 표시할 세션",
+        'settings.sessionLimit': "펼칠 때 표시할 항목",
         'settings.sessionLimit.all': "전체",
-        'settings.sessionLimit.hint': "펼친 작업 공간은 최근 세션을 먼저 보여주고 나머지는 더보기 행 뒤에 둡니다. 고정, 실행 중, 대기 중인 세션은 항상 표시됩니다. 전체 = 제한 없음(기본값).",
+        'settings.sessionLimit.hint': "펼친 폴더나 작업 공간은 앞의 항목만 보여 주고 나머지는 더보기 행 뒤에 둡니다. 고정, 실행 중, 대기 중인 세션은 항상 표시됩니다. 전체 = 제한 없음.",
         'settings.graft.title': "자동 제목은 그룹 접두어를 유지",
         'settings.graft.hint': "'대화에 따라 업데이트되는 제목' 실험 기능이 '/' 그룹 없는 이름으로 세션 이름을 바꿔 그룹핑이 사라집니다. 켜면 이 뷰는 원래 '/' 접두어를 유지하고 마지막 세그먼트만 교체합니다(A/xxx → A/yyyy). 수동 이름 바꾸기는 영향을 받지 않습니다. 기본적으로 켬.",
         'settings.rowActions': "세션 행 호버 버튼",
@@ -1993,6 +2003,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Alleen namen",
         'group.ungrouped': 'Zonder groep',
         'sessions.expand': '{n} sessies uitklappen',
+        'rows.more': "Nog {n} tonen",
         'sessions.collapse': 'Inklappen',
         'time.now': 'zojuist',
         'time.minutes': '{n} min.',
@@ -2071,9 +2082,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'De officiële zijbalk heeft de sessieteller verwijderd; zet hem hier weer aan (hij wijkt bij hover voor de rijacties). Standaard uit.',
         'settings.workspaceGroup': "Werkruimtegroepering",
         'settings.workspaceGroup.hint': "Schijfmappen: nest alleen volgens de officiële mappen (schijfdirectories). Schijf + namen: stapelt naamgroepen bovenop de schijfboom. Alleen namen: groept puur op schuine strepen in titels en negeert schijfnesting. De oude schakelaarstand migreert automatisch.",
-        'settings.sessionLimit': "Sessies bij uitklappen",
+        'settings.sessionLimit': "Items bij uitklappen",
         'settings.sessionLimit.all': "Alles",
-        'settings.sessionLimit.hint': "Een uitgeklapte werkruimte toont eerst de nieuwste sessies, de rest achter een toon-meer rij; vastgemaakte, lopende en op u wachtende sessies blijven altijd zichtbaar. Alles = onbeperkt (standaard).",
+        'settings.sessionLimit.hint': "Een uitgeklapte map of werkruimte toont eerst de eerste items, de rest achter een toon-meer rij; vastgemaakte, lopende en op u wachtende sessies blijven altijd zichtbaar. Alles = onbeperkt.",
         'settings.graft.title': "Automatische titels behouden het groepsprefix",
         'settings.graft.hint': "Het experiment 'titels die het gesprek volgen' hernoemt sessies naar namen zonder de '/'-groep, waardoor de groepering verloren gaat. Aan: deze weergave behoudt het oorspronkelijke prefix en vervangt alleen het laatste segment (A/xxx wordt A/yyyy). Handmatige hernoemingen zijn niet getroffen. Standaard aan.",
         'settings.rowActions': "Sessierij-snelknoppen",
@@ -2185,6 +2196,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Tylko nazwy",
         'group.ungrouped': 'Bez grupy',
         'sessions.expand': 'Pokaż {n} sesji',
+        'rows.more': "Pokaż jeszcze {n}",
         'sessions.collapse': 'Zwiń',
         'time.now': 'przed chwilą',
         'time.minutes': '{n} min',
@@ -2263,9 +2275,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'Oficjalny panel usunął licznik sesji; włącz, aby przywrócić go na końcu wiersza (ustępuje przyciskom wiersza po najechaniu). Domyślnie wyłączone.',
         'settings.workspaceGroup': "Grupowanie obszarów roboczych",
         'settings.workspaceGroup.hint': "Foldery dysku: zagnieżdżanie wyłącznie według oficjalnych folderów (katalogów dysku). Dysk + nazwy: dokłada grupy nazw nad drzewem dysku. Tylko nazwy: grupuje wyłącznie po ukośnikach w tytułach, ignorując zagnieżdżanie dyskowe. Stan starego przełącznika migruje automatycznie.",
-        'settings.sessionLimit': "Sesje po rozwinięciu",
+        'settings.sessionLimit': "Elementy po rozwinięciu",
         'settings.sessionLimit.all': "Wszystkie",
-        'settings.sessionLimit.hint': "Rozwinięty obszar pokazuje najpierw najnowsze sesje, reszta czeka za wierszem pokaż-więcej; przypięte, uruchomione i czekające sesje są zawsze widoczne. Wszystkie = bez limitu (domyślnie).",
+        'settings.sessionLimit.hint': "Rozwinięty folder lub obszar pokazuje najpierw pierwsze elementy, reszta czeka za wierszem pokaż-więcej; przypięte, uruchomione i oczekujące sesje są zawsze widoczne. Wszystkie = bez limitu.",
         'settings.graft.title': "Automatyczne tytuły zachowują prefiks grupy",
         'settings.graft.hint': "Eksperyment 'tytuły podążające za rozmową' zmienia nazwy sesji na bez grupy '/', co rozbija grupowanie. Włączone: ten widok zachowuje oryginalny prefiks i zamienia tylko ostatni segment (A/xxx staje się A/yyyy). Ręczne zmiany nazwy nie są objęte. Domyślnie włączone.",
         'settings.rowActions': "Przyciski najechania wiersza sesji",
@@ -2377,6 +2389,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Apenas nomes",
         'group.ungrouped': 'Sem grupo',
         'sessions.expand': 'Mostrar {n} sessões',
+        'rows.more': "Mostrar mais {n}",
         'sessions.collapse': 'Recolher',
         'time.now': 'agora mesmo',
         'time.minutes': '{n} min',
@@ -2455,9 +2468,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'A barra oficial removeu a contagem de sessões; ative para restaurá-la no fim da linha (cede aos botões da linha ao passar o mouse). Desativado por padrão.',
         'settings.workspaceGroup': "Agrupamento de espaços",
         'settings.workspaceGroup.hint': "Pastas do disco: aninhar apenas pelas pastas oficiais (diretórios de disco). Disco + nomes: acrescenta grupos de nomes sobre a árvore de disco. Apenas nomes: agrupa só pela barra nos títulos, ignorando o aninhamento de disco. O estado do interruptor antigo migra automaticamente.",
-        'settings.sessionLimit': "Sessões ao expandir",
+        'settings.sessionLimit': "Itens ao expandir",
         'settings.sessionLimit.all': "Todas",
-        'settings.sessionLimit.hint': "Um espaço expandido mostra primeiro as sessões mais recentes, o restante atrás de uma linha mostrar-mais; sessões fixadas, em execução e aguardando você permanecem visíveis. Todas = sem limite (predefinição).",
+        'settings.sessionLimit.hint': "Uma pasta ou espaço expandido mostra primeiro os primeiros itens, o restante atrás de uma linha mostrar-mais; sessões fixadas, em execução e aguardando você permanecem visíveis. Todas = sem limite.",
         'settings.graft.title': "Títulos automáticos mantêm o prefixo do grupo",
         'settings.graft.hint': "O experimento 'títulos que acompanham a conversa' renomeia sessões sem o grupo '/', dissolvendo o agrupamento. Ativo: esta visão mantém o prefixo original e troca apenas o último segmento (A/xxx vira A/yyyy). Renomeações manuais não são afetadas. Ativo por padrão.",
         'settings.rowActions': "Botões de passagem da sessão",
@@ -2569,6 +2582,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Только имена",
         'group.ungrouped': 'Без группы',
         'sessions.expand': 'Показать ещё {n} сессий',
+        'rows.more': "Показать ещё {n}",
         'sessions.collapse': 'Свернуть',
         'time.now': 'только что',
         'time.minutes': '{n} мин',
@@ -2647,9 +2661,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'Официальная панель убрала счётчик сессий; включите, чтобы вернуть его в конец строки (уступает кнопкам строки при наведении). По умолчанию выключено.',
         'settings.workspaceGroup': "Группировка рабочих областей",
         'settings.workspaceGroup.hint': "Папки диска: вложенность только по официальным папкам (каталогам диска). Диск + имена: добавляет группы имён поверх дерева диска. Только имена: группирует лишь по косой черте в названиях, игнорируя вложенность диска. Состояние старого переключателя переносится автоматически.",
-        'settings.sessionLimit': "Сессий при разворачивании",
+        'settings.sessionLimit': "Элементов при разворачивании",
         'settings.sessionLimit.all': "Все",
-        'settings.sessionLimit.hint': "Развёрнутая область сначала показывает последние сессии, остальные — за строкой «показать ещё»; закреплённые, идущие и ожидающие вас сессии видны всегда. Все = без ограничения (по умолчанию).",
+        'settings.sessionLimit.hint': "Развёрнутая папка или область сначала показывает первые элементы, остальные — за строкой «показать ещё»; закреплённые, идущие и ожидающие вас сессии видны всегда. Все = без ограничения.",
         'settings.graft.title': "Автозаголовки сохраняют префикс группы",
         'settings.graft.hint': "Эксперимент «заголовки, следующие за беседой» переименовывает сессии в имена без группы «/», из-за чего группировка теряется. Включено: этот вид сохраняет исходный префикс «/» и заменяет только последний сегмент (A/xxx становится A/yyyy). Ручные переименования не затрагиваются. Включено по умолчанию.",
         'settings.rowActions': "Кнопки наведения строки сессии",
@@ -2761,6 +2775,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Endast namn",
         'group.ungrouped': 'Utan grupp',
         'sessions.expand': 'Visa {n} sessioner',
+        'rows.more': "Visa {n} till",
         'sessions.collapse': 'Fäll ihop',
         'time.now': 'nyss',
         'time.minutes': '{n} min',
@@ -2839,9 +2854,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'Det officiella sidofältet tog bort sessionsräknaren; slå på den för att återställa den i radens slut (den väjer för radknapparna vid hover). Av som standard.',
         'settings.workspaceGroup': "Arbetsytegruppering",
         'settings.workspaceGroup.hint': "Skivmappar: kapslar bara enligt de officiella mapparna (skivkataloger). Skiva + namn: lägger namngrupper ovanpå skivträdet. Endast namn: grupperar rent efter snedstreck i titlar och ignorerar skivkapsling. Den gamla reglagestatusen migreras automatiskt.",
-        'settings.sessionLimit': "Sessioner vid utfällning",
+        'settings.sessionLimit': "Objekt vid utfällning",
         'settings.sessionLimit.all': "Alla",
-        'settings.sessionLimit.hint': "En utfälld arbetsyta visar först de senaste sessionerna, resten bakom en visa-mer-rad; fästa, pågående och väntande sessioner syns alltid. Alla = obegränsat (standard).",
+        'settings.sessionLimit.hint': "En utfälld mapp eller arbetsyta visar först sina första objekt, resten bakom en visa-mer-rad; fästa, pågående och väntande sessioner syns alltid. Alla = obegränsat.",
         'settings.graft.title': "Automatiska titlar behåller gruppprefixet",
         'settings.graft.hint': "Experimentet 'titlar som följer samtalet' döper om sessioner till namn utan '/'-gruppen, vilket löser upp grupperingen. På: den här vyn behåller det ursprungliga prefixet och byter bara ut sista segmentet (A/xxx blir A/yyyy). Manuella namnbyten påverkas inte. På som standard.",
         'settings.rowActions': "Hovringsknappar för sessionsraden",
@@ -2953,6 +2968,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "เฉพาะชื่อ",
         'group.ungrouped': 'ไม่มีกลุ่ม',
         'sessions.expand': 'แสดงอีก {n} เซสชัน',
+        'rows.more': "แสดงอีก {n} รายการ",
         'sessions.collapse': 'ย่อ',
         'time.now': 'เมื่อสักครู่',
         'time.minutes': '{n} นาที',
@@ -3031,9 +3047,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'แถบข้างทางการได้ลบตัวนับเซสชันออก; เปิดเพื่อแสดงอีกครั้งที่ท้ายแถว (เว้นให้ปุ่มการทำงานของแถวเมื่อชี้เมาส์) ปิดอยู่เป็นค่าเริ่มต้น',
         'settings.workspaceGroup': "การจัดกลุ่มพื้นที่ทำงาน",
         'settings.workspaceGroup.hint': "โฟลเดอร์ดิสก์: ซ้อนตามโฟลเดอร์ทางการ (ไดเรกทอรีดิสก์) เท่านั้น ดิสก์ + ชื่อ: เพิ่มกลุ่มชื่อแบบเส้นทับทับต้นไม้ดิสก์ เฉพาะชื่อ: จัดกลุ่มจากเครื่องหมายทับในชื่อเท่านั้นโดยไม่สนการซ้อนดิสก์ สถานะสวิตช์เวอร์ชันเก่าจะย้ายมาโดยอัตโนมัติ",
-        'settings.sessionLimit': "จำนวนเซสชันเมื่อกาง",
+        'settings.sessionLimit': "จำนวนรายการเมื่อกาง",
         'settings.sessionLimit.all': "ทั้งหมด",
-        'settings.sessionLimit.hint': "พื้นที่ที่กางจะแสดงเซสชันล่าสุดก่อน ส่วนที่เหลืออยู่หลังแถวแสดงเพิ่ม เซสชันที่ปักหมุด กำลังทำงาน และรอคุณจะแสดงตลอด ทั้งหมด = ไม่จำกัด (ค่าเริ่มต้น)",
+        'settings.sessionLimit.hint': "โฟลเดอร์หรือพื้นที่ทำงานที่กางจะแสดงเฉพาะรายการแรก ส่วนที่เหลืออยู่หลังแถวแสดงเพิ่ม เซสชันที่ปักหมุด กำลังทำงาน และรอคุณจะแสดงตลอด ทั้งหมด = ไม่จำกัด",
         'settings.graft.title': "ชื่ออัตโนมัติคงคำนำหน้ากลุ่ม",
         'settings.graft.hint': "ฟีเจอร์ทดลอง 'ชื่อที่ตามการสนทนา' เปลี่ยนชื่อเซสชันเป็นชื่อที่ไม่มีกลุ่ม '/' ทำให้การจัดกลุ่มหายไป เมื่อเปิด มุมมองนี้จะคงคำนำหน้าเดิมและเปลี่ยนเฉพาะส่วนท้าย (A/xxx กลายเป็น A/yyyy) การเปลี่ยนชื่อด้วยมือไม่ได้รับผลกระทบ เปิดตามค่าเริ่มต้น",
         'settings.rowActions': "ปุ่มเมื่อชี้แถวเซสชัน",
@@ -3145,6 +3161,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Yalnız adlar",
         'group.ungrouped': 'Grubusuz',
         'sessions.expand': '{n} oturumu göster',
+        'rows.more': "{n} tane daha göster",
         'sessions.collapse': 'Daralt',
         'time.now': 'az önce',
         'time.minutes': '{n} dk',
@@ -3223,9 +3240,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'Resmi kenar çubuğu oturum sayacını kaldırdı; satır sonunda geri getirmek için açın (üzerine gelince satır düğmelerine yer verir). Varsayılan olarak kapalı.',
         'settings.workspaceGroup': "Çalışma alanı gruplaması",
         'settings.workspaceGroup.hint': "Disk klasörleri: yalnızca resmî klasörlere (disk dizinleri) göre iç içe. Disk + adlar: disk ağacının üzerine ad grupları ekler. Yalnız adlar: yalnızca başlıklardaki bölü işaretiyle gruplar, disk iç içeliğini yok sayar. Eski anahtar durumu otomatik taşınır.",
-        'settings.sessionLimit': "Açıldığında gösterilecek oturum",
+        'settings.sessionLimit': "Açıldığında gösterilecek öğe",
         'settings.sessionLimit.all': "Tümü",
-        'settings.sessionLimit.hint': "Açılan çalışma alanı önce en yeni oturumları gösterir, kalanı bir daha-göster satırının ardındadır; sabitlenmiş, çalışan ve sizi bekleyen oturumlar her zaman görünür. Tümü = sınırsız (varsayılan).",
+        'settings.sessionLimit.hint': "Açılan klasör veya çalışma alanı önce ilk öğeleri gösterir, kalanı bir daha-göster satırının ardındadır; sabitlenmiş, çalışan ve sizi bekleyen oturumlar her zaman görünür. Tümü = sınırsız.",
         'settings.graft.title': "Otomatik başlıklar grup önekini korur",
         'settings.graft.hint': "Deneme özelliği 'konuşmayı izleyen başlıklar' oturumları '/' grubu olmadan yeniden adlandırır, bu da gruplamayı çözer. Açıkken bu görünüm özgün öneki korur ve yalnızca son bölümü değiştirir (A/xxx, A/yyyy olur). Manuel yeniden adlandırmalar etkilenmez. Varsayılan olarak açık.",
         'settings.rowActions': "Oturum satırı düğmeleri",
@@ -3337,6 +3354,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "Chỉ tên",
         'group.ungrouped': 'Chưa phân nhóm',
         'sessions.expand': 'Hiện thêm {n} phiên',
+        'rows.more': "Hiện thêm {n}",
         'sessions.collapse': 'Thu gọn',
         'time.now': 'vừa xong',
         'time.minutes': '{n} phút',
@@ -3415,9 +3433,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': 'Thanh bên chính thức đã bỏ bộ đếm phiên; bật để hiện lại ở cuối hàng (nhường chỗ cho các nút hàng khi rê chuột). Mặc định tắt.',
         'settings.workspaceGroup': "Nhóm không gian làm việc",
         'settings.workspaceGroup.hint': "Thư mục đĩa: lồng theo thư mục chính thức (thư mục đĩa) mà thôi. Đĩa + tên: thêm nhóm tên lên trên cây đĩa. Chỉ tên: nhóm chỉ theo dấu gạch chéo trong tiêu đề, bỏ qua lồng đĩa. Trạng thái công tắc bản cũ tự động chuyển đổi.",
-        'settings.sessionLimit': "Số phiên khi mở rộng",
+        'settings.sessionLimit': "Số mục khi mở rộng",
         'settings.sessionLimit.all': "Tất cả",
-        'settings.sessionLimit.hint': "Không gian được mở rộng sẽ hiện các phiên gần đây trước, phần còn lại nằm sau một hàng xem-thêm; phiên ghim, đang chạy và đang chờ bạn luôn hiển thị. Tất cả = không giới hạn (mặc định).",
+        'settings.sessionLimit.hint': "Thư mục hoặc không gian được mở rộng chỉ hiện các mục đầu, phần còn lại nằm sau một hàng xem thêm; phiên ghim, đang chạy và đang chờ bạn luôn hiển thị. Tất cả = không giới hạn.",
         'settings.graft.title': "Tiêu đề tự động giữ tiền tố nhóm",
         'settings.graft.hint': "Thử nghiệm 'tiêu đề cập nhật theo hội thoại' đổi tên phiên thành tên không có nhóm '/', làm mất phân nhóm. Bật: khung nhìn này giữ tiền tố gốc và chỉ thay đoạn cuối (A/xxx thành A/yyyy). Đổi tên thủ công không bị ảnh hưởng. Bật theo mặc định.",
         'settings.rowActions': "Nút hover dòng phiên",
@@ -3529,6 +3547,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "僅名稱",
         'group.ungrouped': '未分組',
         'sessions.expand': '展開 {n} 個對話',
+        'rows.more': "更多 {n} 項",
         'sessions.collapse': '收起',
         'time.now': '啱啱',
         'time.minutes': '{n} 分鐘',
@@ -3607,9 +3626,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': '官方側欄已移除工作區行尾的對話計數;開啟後在本插件行尾恢復顯示(懸停時讓位給操作按鈕)。預設關閉。',
         'settings.workspaceGroup': "工作區分組",
         'settings.workspaceGroup.hint': "磁碟目錄 = 只按官方資料夾(磁碟目錄)巢狀;磁碟 + 名稱 = 在磁碟層之上再按標題裏的 / 分組;僅名稱 = 只按標題裏的 / 分組,完全不理會磁碟目錄的巢狀關係。舊版本的開關狀態會自動遷移。",
-        'settings.sessionLimit': "展開時顯示會話數",
+        'settings.sessionLimit': "展開時顯示項目數",
         'settings.sessionLimit.all': "全部",
-        'settings.sessionLimit.hint': "展開工作區時先只顯示最近的部分會話,其餘收進「展開 {n} 個會話」一行,點擊展開該組全部;置頂、進行中和等待你的會話始終顯示。全部 = 不限量(預設)。",
+        'settings.sessionLimit.hint': "展開資料夾或工作區時只顯示前幾項,其餘收進「更多 {n} 項」一行,點擊展開該處全部;釘選、進行中和等待你的會話始終顯示。全部 = 不限量。",
         'settings.graft.title': "自動標題保留分組前綴",
         'settings.graft.hint': "「隨對話更新的標題」實驗功能會把會話改名成不帶「/」分組的新名字,分組會因此丟失。開啟後本插件視圖保留原「/」前綴、只替換最後一段(如 A/xxx 自動變成 A/yyyy)。手動重新命名不受影響。預設開啟。",
         'settings.rowActions': "會話行懸停按鈕",
@@ -3721,6 +3740,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "僅名稱",
         'group.ungrouped': '未分組',
         'sessions.expand': '展開 {n} 個對話',
+        'rows.more': "更多 {n} 項",
         'sessions.collapse': '收起',
         'time.now': '啱啱',
         'time.minutes': '{n} 分鐘',
@@ -3799,9 +3819,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': '官方側欄已移除工作區行尾嘅對話計數;開啟後喺本插件行尾恢復顯示(懸停時讓位畀操作按鈕)。預設關閉。',
         'settings.workspaceGroup': "工作區分組",
         'settings.workspaceGroup.hint': "磁碟目錄 = 只按官方資料夾(磁碟目錄)巢狀;磁碟 + 名稱 = 在磁碟層之上再按標題裏的 / 分組;僅名稱 = 只按標題裏的 / 分組,完全不理會磁碟目錄的巢狀關係。舊版本的開關狀態會自動遷移。",
-        'settings.sessionLimit': "展開時顯示會話數",
+        'settings.sessionLimit': "展開時顯示項目數",
         'settings.sessionLimit.all': "全部",
-        'settings.sessionLimit.hint': "展開工作區時先只顯示最近的部分會話,其餘收進「展開 {n} 個會話」一行,點擊展開該組全部;置頂、進行中和等待你的會話始終顯示。全部 = 不限量(預設)。",
+        'settings.sessionLimit.hint': "展開資料夾或工作區時只顯示前幾項,其餘收進「更多 {n} 項」一行,點擊展開該處全部;釘選、進行中和等待你的會話始終顯示。全部 = 不限量。",
         'settings.graft.title': "自動標題保留分組前綴",
         'settings.graft.hint': "「隨對話更新的標題」實驗功能會把會話改名成不帶「/」分組的新名字,分組會因此丟失。開啟後本外掛檢視保留原「/」前綴、只替換最後一段(如 A/xxx 自動變成 A/yyyy)。手動重新命名不受影響。預設開啟。",
         'settings.rowActions': "會話行懸停按鈕",
@@ -3913,6 +3933,7 @@ window.__ModuleLoader__.load({
         'viewOptions.wsBySlash': "僅名稱",
         'group.ungrouped': '未分組',
         'sessions.expand': '展開 {n} 個工作階段',
+        'rows.more': "更多 {n} 項",
         'sessions.collapse': '收合',
         'time.now': '剛剛',
         'time.minutes': '{n} 分鐘',
@@ -3991,9 +4012,9 @@ window.__ModuleLoader__.load({
         'settings.showCount.hint': '官方側邊欄已移除工作區列尾的工作階段計數;開啟後在本外掛列尾恢復顯示 (暫留時讓位給動作按鈕)。預設關閉。',
         'settings.workspaceGroup': "工作區分組",
         'settings.workspaceGroup.hint': "磁碟資料夾 = 只按官方資料夾(磁碟目錄)巢狀;磁碟 + 名稱 = 在磁碟層之上再按標題裏的 / 分組;僅名稱 = 只按標題裏的 / 分組,完全不理會磁碟目錄的巢狀關係。舊版本的開關狀態會自動遷移。",
-        'settings.sessionLimit': "展開時顯示會話數",
+        'settings.sessionLimit': "展開時顯示項目數",
         'settings.sessionLimit.all': "全部",
-        'settings.sessionLimit.hint': "展開工作區時先只顯示最近的部分會話,其餘收進「展開 {n} 個會話」一行,點擊展開該組全部;釘選、進行中和等待你的會話始終顯示。全部 = 不限量(預設)。",
+        'settings.sessionLimit.hint': "展開資料夾或工作區時只顯示前幾項,其餘收進「更多 {n} 項」一行,點擊展開該處全部;釘選、進行中和等待你的對話始終顯示。全部 = 不限量。",
         'settings.graft.title': "自動標題保留分組前綴",
         'settings.graft.hint': "「隨對話更新的標題」實驗功能會把會話改名成不帶「/」分組的新名字,分組會因此丟失。開啟後本插件檢視保留原「/」前綴、只替換最後一段(如 A/xxx 自動變成 A/yyyy)。手動重新命名不受影響。預設開啟。",
         'settings.rowActions': "會話列懸停按鈕",
@@ -5429,6 +5450,28 @@ window.__ModuleLoader__.load({
     }
 
     /**
+     * Progressive-listing quota (v0.21.0 issue #8; the DEFAULT since v0.38.6).
+     * `limit` = how many ordinary entries a container shows before it folds the
+     * rest behind one "more" row; 0 = unlimited (an explicit 「全部」 pick).
+     *
+     * v0.38.6 — the shipped default became 5 (user: 「大于5个则默认展示最新的
+     * 五个…增加一个more的按钮」). The feature existed since v0.21.0 but shipped
+     * OFF, which is why it never showed up. Old snapshots persisted
+     * `prefs.sessionLimit: 0` from init(), which is INDISTINGUISHABLE from a
+     * deliberate 「全部」 pick — so the read is generation-aware, the same trick
+     * as workspaceSlashOf: the explicit `sessionLimitSet` marker (written by the
+     * action on every pick) wins, an absent marker means "never touched" ⇒ the
+     * 5 default. Zero migration, both populations keep their intent.
+     */
+    const DEFAULT_SESSION_LIMIT = 5
+    const sessionLimitOf = (prefs) => {
+      const p = prefs || {}
+      if (p.sessionLimitSet !== true) return DEFAULT_SESSION_LIMIT
+      const raw = Math.floor(Number(p.sessionLimit))
+      return Number.isFinite(raw) && raw > 0 ? Math.min(raw, 500) : 0
+    }
+
+    /**
      * Normalize a declared group path: split on "/", drop blank segments (so
      * "  " and "a//b" cannot create nameless levels), trim each name. Returns
      * '' when nothing is left — the store actions treat that as "do nothing".
@@ -5474,7 +5517,10 @@ window.__ModuleLoader__.load({
       // LITERAL, not a spread of DEFAULT_APPEARANCE: init() is eval-harness
       // friendly (no cross-section reference), and the smoke suite asserts the
       // two stay in lockstep field by field.
-      init: () => ({ expanded: {}, sessionsExpanded: {}, sessionGroups: {}, sessionOrder: {}, prefs: { compactChains: true, sessionLimit: 0, appearance: { color: '', glow: 0, weight: 0, shadow: false, stroke: false, strokeWidth: 1, strokeColor: '#808080' } }, styling: {}, groupBy: 'workspace-tree', orderBy: 'manual', archivedFilter: 'default', workspaceGroupMode: 'disk', sessionTitleSlash: true, workspaceTitleSlash: false, ungroupedOpen: true, folders: { ws: {}, sess: {} }, projectGroups: {}, projectGroupOrder: [], projectRootOpen: true, aliases: {} }),
+      // Session quota default 5 (v0.38.6): a fresh install shows the first five
+      // entries of every expanded container plus one "more" row. Old snapshots
+      // keep whatever they picked — see sessionLimitOf for the generation read.
+      init: () => ({ expanded: {}, sessionsExpanded: {}, sessionGroups: {}, sessionOrder: {}, prefs: { compactChains: true, sessionLimit: 5, appearance: { color: '', glow: 0, weight: 0, shadow: false, stroke: false, strokeWidth: 1, strokeColor: '#808080' } }, styling: {}, groupBy: 'workspace-tree', orderBy: 'manual', archivedFilter: 'default', workspaceGroupMode: 'disk', sessionTitleSlash: true, workspaceTitleSlash: false, ungroupedOpen: true, folders: { ws: {}, sess: {} }, projectGroups: {}, projectGroupOrder: [], projectRootOpen: true, aliases: {} }),
       // NOTE: hydration REPLACES the state with the persisted whole value —
       // init defaults never merge. Every action must tolerate a missing key
       // (states persisted by older plugin versions lack sessionGroups), and
@@ -5505,7 +5551,13 @@ window.__ModuleLoader__.load({
         setExpanded: (d, key, value) => { if (!d.expanded) d.expanded = {}; d.expanded[key] = value },
         setSessionsExpanded: (d, key, value) => { if (!d.sessionsExpanded) d.sessionsExpanded = {}; d.sessionsExpanded[key] = value },
         setSessionGroupExpanded: (d, key, value) => { if (!d.sessionGroups) d.sessionGroups = {}; d.sessionGroups[key] = value },
-        setPref: (d, key, value) => { if (!d.prefs) d.prefs = {}; d.prefs[key] = value },
+        setPref: (d, key, value) => {
+          if (!d.prefs) d.prefs = {}
+          d.prefs[key] = value
+          // v0.38.6: an explicit pick pins the choice — sessionLimitOf only
+          // falls back to the 5-item default while this marker is absent.
+          if (key === 'sessionLimit') d.prefs.sessionLimitSet = true
+        },
         setStyling: (d, key, value) => { if (!d.styling) d.styling = {}; if (value === null) delete d.styling[key]; else d.styling[key] = value },
         // Workspace alias (v0.38.0): a per-workspace display prefix ("简称")
         // shown before the title in the tree, wrapped in 【】 by the row
@@ -7650,9 +7702,9 @@ window.__ModuleLoader__.load({
       // Auto color + icon for new items (v0.24.0): OFF unless explicitly on —
       // the switch is opt-in, and an absent key means off.
       const autoStyle = prefs.autoStyle === true
-      // Progressive listing quota (v0.21.0, issue #8): 0 = unlimited.
-      const rawLimit = Math.floor(Number(prefs.sessionLimit))
-      const sessionLimit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 500) : 0
+      // Progressive listing quota (v0.21.0 issue #8; default 5 since v0.38.6 —
+      // see sessionLimitOf for the generation-aware read).
+      const sessionLimit = sessionLimitOf(prefs)
       // Row density (v0.34.0): Comfortable rides the shipped sidebar row
       // heights (the default); Compact/Roomy drive the --bw-row-h dials.
       const densityRaw = String(prefs.density || 'comfortable')
@@ -8365,9 +8417,10 @@ window.__ModuleLoader__.load({
       const workspaceSlash = workspaceGroupMode !== 'disk'
       // Collapsible Ungrouped block (v0.21.0, issue #6); default open.
       const ungroupedOpen = useStore ? (useStore(s => s.ungroupedOpen) !== false) : true
-      // Progressive listing (v0.21.0, issue #8): 0 means unlimited (default).
-      const rawLimit = Math.floor(Number(prefsMap.sessionLimit))
-      const sessionLimit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 500) : 0
+      // Progressive listing (v0.21.0 issue #8; default 5 since v0.38.6). The
+      // quota caps BOTH lists: a workspace's sessions and a container's
+      // children (see capChildren).
+      const sessionLimit = sessionLimitOf(prefsMap)
       // Tree density + count badge (v0.34.0), read fresh every render.
       const densityRaw = String(prefsMap.density || 'comfortable')
       const density = densityRaw === 'compact' || densityRaw === 'roomy' ? densityRaw : 'comfortable'
@@ -9884,7 +9937,7 @@ window.__ModuleLoader__.load({
             className: 'bw-row bw-overflow-row',
             style: { paddingLeft: 8 + (depth + 1) * 12 },
             onClick: () => setLimitLifted((current) => ({ ...current, [workspace.workspaceId]: true })),
-          }, t('sessions.expand', { n: limited.hidden })))
+          }, t('rows.more', { n: limited.hidden })))
         }
         return out
       }
@@ -10011,7 +10064,7 @@ window.__ModuleLoader__.load({
         if (workspace.sub && !searching && sessionsOpenOf(workspace.workspaceId)) {
           // Workspace rows have no recurse checkbox of their own — the pick
           // inherited from a recurse-marked ancestor flows through unchanged.
-          rows.push(...renderLevelRows(workspace.sub, depth + 1, inheritedPulse))
+          rows.push(...renderLevelRows(workspace.sub, depth + 1, inheritedPulse, 'sub:' + workspace.workspaceId))
         }
         rows.push(...renderSessionTree(workspace, depth + 1))
         return rows
@@ -10037,12 +10090,79 @@ window.__ModuleLoader__.load({
       const currentWsPath = currentId
         ? ((items || []).find((w) => (w.sessionIds || []).includes(currentId)) || {}).path
         : undefined
-      const renderLevelRows = (level, depth, inheritedPulse) => {
+      /**
+       * v0.38.6 — progressive listing for CONTAINER children (a name folder, a
+       * project-group bin, a disk-sub level). Same quota the session lists use
+       * (sessionLimit, 5 by default) and the same one-click lift.
+       *
+       * `keepOf(entry)` marks the entry that CONTAINS the current session: it
+       * stays visible regardless of its position and does not consume quota —
+       * the exact discipline limitSessionsForRender applies to the current row
+       * (v0.30.0), so 「定位当前会话」 can always scroll to a rendered row
+       * instead of hunting for a hidden one. Order is preserved.
+       *
+       * Search bypasses the cap (v0.36.2 discipline: a container that matched
+       * shows its full record), `0` = unlimited, and the lift is component
+       * local for the mount only — the official sessionLimits precedent
+       * (a store key here would make the collapse state leak across
+       * containers and never come back).
+       */
+      const capChildren = (key, entries, keepOf) => {
+        if (searching || !sessionLimit || limitLifted[key]) return { entries, hidden: 0 }
+        const visible = []
+        const folded = []
+        let counted = 0
+        for (const entry of entries) {
+          const kept = keepOf ? keepOf(entry) === true : false
+          if (kept) visible.push(entry)
+          else if (counted < sessionLimit) { visible.push(entry); counted += 1 }
+          else folded.push(entry)
+        }
+        return { entries: visible, hidden: folded.length }
+      }
+      const moreChildrenRow = (key, depth, hidden) => E('button', {
+        key: 'more-' + key,
+        type: 'button',
+        className: 'bw-row bw-overflow-row',
+        style: { paddingLeft: 8 + depth * 12 },
+        onClick: () => setLimitLifted((current) => ({ ...current, [key]: true })),
+      }, t('rows.more', { n: hidden }))
+      /**
+       * Children of an expanded container: sub-folders first, then workspaces
+       * (the shipped order), capped by the quota. `idPath` is the container's
+       * identity — the lift key is namespaced so a name folder and a
+       * project-group bin that happen to share a path never share it.
+       */
+      // The entry that holds the current session never folds (keepOf below).
+      const kidHoldsCurrent = (kid) => (kid.kind === 'folder' ? subHasCurrent(kid.item) : wsHasCurrent(kid.item))
+      const renderContainerChildren = (node, depth, allowPg, childPulse, idPath) => {
+        const kids = []
+        for (const folder of node.folders) kids.push({ kind: 'folder', item: folder })
+        for (const workspace of node.workspaces) kids.push({ kind: 'ws', item: workspace })
+        const key = 'children:' + idPath
+        const capped = capChildren(key, kids, kidHoldsCurrent)
+        const out = []
+        for (const kid of capped.entries) {
+          if (kid.kind === 'folder') out.push(...renderPlainFolder(kid.item, depth, allowPg, childPulse))
+          else out.push(...renderWorkspaceEntry({ workspace: kid.item }, depth, wsPulseOf(kid.item), allowPg, childPulse))
+        }
+        if (capped.hidden > 0) out.push(moreChildrenRow(key, depth, capped.hidden))
+        return out
+      }
+
+      const renderLevelRows = (level, depth, inheritedPulse, limitKey) => {
         const rows = []
         // A disk-sub level: every workspace here is disk-nested under its
         // parent — never project-group assignable (allowPg=false).
-        for (const folder of level.folders) rows.push(...renderPlainFolder(folder, depth, false, inheritedPulse))
-        for (const workspace of level.workspaces) rows.push(...renderWorkspaceEntry({ workspace }, depth, wsPulseOf(workspace), false, inheritedPulse))
+        const entries = []
+        for (const folder of level.folders) entries.push({ kind: 'folder', item: folder })
+        for (const workspace of level.workspaces) entries.push({ kind: 'ws', item: workspace })
+        const capped = limitKey ? capChildren(limitKey, entries, kidHoldsCurrent) : { entries, hidden: 0 }
+        for (const entry of capped.entries) {
+          if (entry.kind === 'folder') rows.push(...renderPlainFolder(entry.item, depth, false, inheritedPulse))
+          else rows.push(...renderWorkspaceEntry({ workspace: entry.item }, depth, wsPulseOf(entry.item), false, inheritedPulse))
+        }
+        if (capped.hidden > 0) rows.push(moreChildrenRow(limitKey, depth, capped.hidden))
         return rows
       }
 
@@ -10081,8 +10201,9 @@ window.__ModuleLoader__.load({
             t,
           })]
           if (expanded) {
-            for (const child of node.folders) rows.push(...renderPlainFolder(child, depth + 1, true, childPulse))
-            for (const workspace of node.workspaces) rows.push(...renderWorkspaceEntry({ workspace }, depth + 1, wsPulseOf(workspace), true, childPulse))
+            // v0.38.6: children ride the same quota as sessions — the first
+            // 5 entries, the rest behind one "more" row.
+            rows.push(...renderContainerChildren(node, depth + 1, true, childPulse, idPath))
           }
           return rows
         }
@@ -10112,8 +10233,9 @@ window.__ModuleLoader__.load({
           t,
         })]
         if (expanded) {
-          for (const child of node.folders) rows.push(...renderPlainFolder(child, depth + 1, allowPg, childPulse))
-          for (const workspace of node.workspaces) rows.push(...renderWorkspaceEntry({ workspace }, depth + 1, wsPulseOf(workspace), allowPg, childPulse))
+          // v0.38.6: children ride the same quota as sessions (see
+          // renderContainerChildren).
+          rows.push(...renderContainerChildren(node, depth + 1, allowPg, childPulse, idPath))
         }
         return rows
       }
