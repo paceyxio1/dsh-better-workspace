@@ -2793,17 +2793,26 @@ test('client half: fork lineage never relays the running ring (v0.37.2)', () => 
 
 /**
  * v0.37.4: the workspace row menu gains "Show in Explorer". It must ride the
- * OFFICIAL channel (session Remote namespace's openWorkspacePath with
- * action 'reveal') — no shell strings, no path guessing — and must be hidden
+ * OFFICIAL channel — no shell strings, no path guessing — and must be hidden
  * where the host does not serve that namespace.
+ *
+ * v0.38.7: DSH 0.3.0-rc.2 retired `remote.session.openWorkspacePath` (0 hits
+ * in the shipped asar) and moved the native handoff to the `desktopFiles`
+ * Remote namespace: `open({ path, action: 'reveal' })`. The face carries BOTH
+ * contracts — desktopFiles first, the retired method as the legacy arm.
  */
-test('client half: workspace "Show in Explorer" rides the official reveal channel (v0.37.4)', () => {
+test('client half: workspace "Show in Explorer" rides the official reveal channel (v0.37.4 / v0.38.7)', () => {
   const text = read('src/client.js')
   // The face probes the Remote namespace and forwards EXACTLY the reveal verb.
-  assert.match(text, /const ns = remote && remote\.session/)
-  assert.match(text, /typeof ns\.openWorkspacePath === 'function' \? ns : null/)
-  assert.match(text, /await ns\.openWorkspacePath\(\{ path: target, action: 'reveal' \}\)/)
-  assert.match(text, /ctx\.inject\(\['remote', 'remote\.session'\]/, 'late arrival waits on a soft inject')
+  assert.match(text, /const desktopFiles = remote && remote\.desktopFiles/)
+  assert.match(text, /typeof desktopFiles\.open === 'function'\) return \{ kind: 'desktopFiles', ns: desktopFiles \}/)
+  assert.match(text, /await target\.ns\.open\(\{ path: targetPath, action: 'reveal' \}\)/)
+  assert.match(text, /ctx\.inject\(\['remote', 'remote\.desktopFiles'\]/, 'late arrival waits on a soft inject (0.3.0+)')
+  // Legacy arm: pre-0.3 hosts still serve the retired session method.
+  assert.match(text, /const session = remote && remote\.session/)
+  assert.match(text, /typeof session\.openWorkspacePath === 'function'\) return \{ kind: 'session', ns: session \}/)
+  assert.match(text, /await target\.ns\.openWorkspacePath\(\{ path: targetPath, action: 'reveal' \}\)/)
+  assert.match(text, /ctx\.inject\(\['remote', 'remote\.session'\]/, 'legacy late arrival stays wired')
   assert.match(text, /revealFaceOf: \(\) => revealFace/, 'stable getter (renderer caches inject results)')
   // Menu entry: gated on the face, placed between rename and delete (the
   // official order), labelled through the plugin dictionary.

@@ -3,6 +3,16 @@
 > 倒序排列,新版本条目在最上面。条目格式:`## vX.Y.Z — YYYY-MM-DD` + 类型(feat / fix / docs / chore)+ 要点 + 相关链接。
 > 纪律见 AGENTS.md「变更记录纪律」:发版前先更新本文件并随版本提交;事故复盘、复现与真机验证记录也记在这里。
 
+## v0.38.7 — 2026-12-15
+
+**类型**:fix / DSH 升级到 **0.3.0-rc.2** 后工作区右键菜单里「在资源管理器中打开」消失(用户:「怎么没有打开资源管理器目录的菜单按钮了」)。
+
+- **根因(实证)**:从新安装包 `resources/app.asar`(版本 `0.3.0-rc.2`,mtime 2026-12-14)全量搜索——旧通道 `remote.session.openWorkspacePath` **命中 0 次**,官方把它退役了。本插件的 `revealFace` 只认这个函数,探测不到 ⇒ 菜单项按「诚实缺席」规则整项隐藏。
+- **新通道**:官方把原生文件管理器交接搬到了 **`desktopFiles` Remote 命名空间**(宿主类 `DesktopFiles`,`@deepseek-ai/dsh-api-workspace-files`):`remote.desktopFiles.open({ path, action: 'reveal' })` → `RemoteResult<{ opened: true }>`。官方 `ui-open-in-app` 插件调的就是这条(`ctx.remote.desktopFiles.open(request)`),宿主仍会经组合文件系统校验路径再交给原生适配器。
+- **修复(双契约)**:`revealTargetOf(remote)` 先认 `remote.desktopFiles.open`,再回退旧的 `remote.session.openWorkspacePath`——0.3.0+ 走新通道,pre-0.3 宿主照旧;软注入同时等 `remote.desktopFiles` 与 `remote.session` 两个命名空间(缺席的那个无害挂起)。`revealFaceOf` 稳定 getter、菜单项位置(重命名之后、删除之前)、失败只记日志等 v0.37.4 语义全部不变。
+- **同时核验**:Menu 的 `anchorPoint` / `anchorRef` / `contextual` 仍在、`getAnchorRect` 仍为 0 命中(v0.38.3 的双契约修复继续有效);`Modal` / `HoverCard` / `Toast` 原语仍在;`remote.agentPresets` 仍在(截图里「Workspace default preset…」正常显示)。
+- 冒烟 80 保持全绿,原 v0.37.4 的 reveal 断言改写为双契约(新通道 + 旧回退 + 两个软注入)。
+
 ## v0.38.6 — 2026-12-13
 
 **类型**:feat / 侧栏渐进式展开:一个文件夹下的子目录或子会话超过 5 个时只显示前 5 个,其余收进一行「更多」按钮(用户:「如果文件夹下面的子目录或者子会话大于5个则默认展示最新的五个,后面的默认收起,增加一个more的按钮查看更多」)。

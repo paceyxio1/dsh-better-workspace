@@ -11434,28 +11434,43 @@ window.__ModuleLoader__.load({
       }
 
       // v0.37.4: "Show in Explorer" for a workspace row. The OFFICIAL channel
-      // is the session Remote namespace's openWorkspacePath — the host
+      // was the session Remote namespace's openWorkspacePath — the host
       // verifies the path through the composed filesystem and hands it to the
       // native adapter; `action: 'reveal'` means file-manager navigation
-      // (omitting it would open the file-type association instead). Same
-      // late-arrival discipline as the preset face above: probe the property
-      // chain, fall back to the strict get, then WAIT on a soft inject so a
-      // host that mounts the namespace later still grows the menu entry — and
-      // a host without it simply never shows the entry (honest absence).
+      // (omitting it would open the file-type association instead).
+      //
+      // v0.38.7 — DSH 0.3.0-rc.2 RETIRED that method: `openWorkspacePath` has
+      // 0 hits in the shipped asar. The native handoff moved to the
+      // `desktopFiles` Remote namespace (host class DesktopFiles in
+      // @deepseek-ai/dsh-api-workspace-files): `open({ path, action: 'reveal' })`
+      // → RemoteResult<{ opened: true }>; the official ui-open-in-app plugin
+      // calls exactly this channel. Both contracts are carried side by side
+      // (the v0.38.3 Menu lesson): desktopFiles first, the retired
+      // openWorkspacePath as the legacy arm for pre-0.3 hosts.
+      //
+      // Same late-arrival discipline as the preset face above: probe the
+      // property chain, fall back to the strict get, then WAIT on a soft
+      // inject so a host that mounts the namespace later still grows the menu
+      // entry — and a host without it simply never shows the entry.
       let revealFace = null
-      const revealNsOf = (remote) => {
-        const ns = remote && remote.session
-        return ns && typeof ns.openWorkspacePath === 'function' ? ns : null
+      const revealTargetOf = (remote) => {
+        const desktopFiles = remote && remote.desktopFiles
+        if (desktopFiles && typeof desktopFiles.open === 'function') return { kind: 'desktopFiles', ns: desktopFiles }
+        const session = remote && remote.session
+        if (session && typeof session.openWorkspacePath === 'function') return { kind: 'session', ns: session }
+        return null
       }
-      const buildRevealFace = (ns) => ({
+      const buildRevealFace = (target) => ({
         // Resolves { ok: true } or { ok: false, error } — the caller only
         // logs a failure; a missing native adapter is not a user-facing
         // emergency (the host refuses with its own code).
         reveal: async (path) => {
-          const target = String(path || '')
-          if (target === '') return { ok: false, error: 'no path' }
+          const targetPath = String(path || '')
+          if (targetPath === '') return { ok: false, error: 'no path' }
           try {
-            const result = await ns.openWorkspacePath({ path: target, action: 'reveal' })
+            const result = target.kind === 'desktopFiles'
+              ? await target.ns.open({ path: targetPath, action: 'reveal' })
+              : await target.ns.openWorkspacePath({ path: targetPath, action: 'reveal' })
             if (result && result.ok === false) {
               const message = result.error && result.error.message
                 ? result.error.message
@@ -11469,21 +11484,35 @@ window.__ModuleLoader__.load({
         },
       })
       try {
-        let sessionNs = null
-        try { sessionNs = revealNsOf(ctx.remote) } catch { /* property chain */ }
-        if (!sessionNs) {
-          try { sessionNs = revealNsOf(ctx.get('remote')) } catch { /* provider pends */ }
+        let target = null
+        try { target = revealTargetOf(ctx.remote) } catch { /* property chain */ }
+        if (!target) {
+          try { target = revealTargetOf(ctx.get('remote')) } catch { /* provider pends */ }
         }
-        if (sessionNs) revealFace = buildRevealFace(sessionNs)
+        if (target) revealFace = buildRevealFace(target)
       } catch (revealProbeError) {
         console.warn('[dsh-better-workspace] reveal face unavailable', revealProbeError)
       }
       if (!revealFace && ctx && typeof ctx.inject === 'function') {
+        // 0.3.0+: the desktopFiles namespace service.
+        try {
+          ctx.inject(['remote', 'remote.desktopFiles'], (fctx) => {
+            try {
+              const ns = fctx && fctx['remote.desktopFiles']
+              if (ns && typeof ns.open === 'function') revealFace = buildRevealFace({ kind: 'desktopFiles', ns })
+            } catch (lateRevealError) {
+              console.warn('[dsh-better-workspace] reveal late face failed', lateRevealError)
+            }
+          })
+        } catch (revealInjectError) {
+          console.warn('[dsh-better-workspace] reveal soft inject failed', revealInjectError)
+        }
+        // pre-0.3: the retired session namespace (pends harmlessly on 0.3+).
         try {
           ctx.inject(['remote', 'remote.session'], (fctx) => {
             try {
               const ns = fctx && fctx['remote.session']
-              if (ns && typeof ns.openWorkspacePath === 'function') revealFace = buildRevealFace(ns)
+              if (ns && typeof ns.openWorkspacePath === 'function') revealFace = buildRevealFace({ kind: 'session', ns })
             } catch (lateRevealError) {
               console.warn('[dsh-better-workspace] reveal late face failed', lateRevealError)
             }
