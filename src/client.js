@@ -179,6 +179,12 @@ window.__ModuleLoader__.load({
       'custom.pulse.done': '已完成',
       'custom.pulse.recurse': '应用到子目录',
       'custom.pulse.hint': '折叠的会话有状态灯时,工作区 / 分组行按状态呼吸;每个状态可单独设色,未设置的状态跟随官方色;勾选「应用到子目录」后,分组下面的子分组与工作区沿用同一设置。',
+      'custom.sort': "排序",
+      'custom.sort.inherit': "跟随上级",
+      'custom.sort.manual': "手动排序",
+      'custom.sort.updated': "最近更新",
+      'custom.sort.recurse': '应用到子目录',
+      'custom.sort.hint': "按最后更新时间 = 该目录下最近有对话的排在最上面;递归 = 子目录 / 子分组也按同一规则排序。",
       'custom.weak': '弱',
       'custom.medium': '中',
       'custom.strong': '强',
@@ -372,6 +378,12 @@ window.__ModuleLoader__.load({
       'custom.pulse.done': 'Done',
       'custom.pulse.recurse': 'Apply to subfolders',
       'custom.pulse.hint': 'When a collapsed workspace holds sessions with a status, its icon breathes per state; color each state separately — unset states follow the official colors. "Apply to subfolders" extends the settings to the subfolders and workspaces below.',
+      'custom.sort': "Sort",
+      'custom.sort.inherit': "Inherit",
+      'custom.sort.manual': "Manual",
+      'custom.sort.updated': "Latest activity",
+      'custom.sort.recurse': 'Apply to subfolders',
+      'custom.sort.hint': "Latest activity puts the entries with the most recent conversation on top; recurse applies the same rule to subfolders and subgroups.",
       'custom.weak': 'Subtle',
       'custom.medium': 'Medium',
       'custom.strong': 'Strong',
@@ -573,6 +585,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'مكتمل',
         'custom.pulse.recurse': 'تطبيق على المجلدات الفرعية',
         'custom.pulse.hint': 'عندما تحتوي مساحة عمل مطوية على جلسات ذات حالة، يتنفّس رمزها حسب الحالة؛ يمكن تلوين كل حالة على حدة والحالات غير المحددة تتبع الألوان الرسمية؛ «تطبيق على المجلدات الفرعية» يمدد الإعدادات إلى المجلدات الفرعية ومساحات العمل تحتها.',
+        'custom.sort': "الترتيب",
+        'custom.sort.inherit': "اتباع الأصل",
+        'custom.sort.manual': "يدوي",
+        'custom.sort.updated': "آخر تحديث",
+        'custom.sort.recurse': 'تطبيق على المجلدات الفرعية',
+        'custom.sort.hint': "آخر تحديث يضع العناصر التي بها أحدث محادثة في الأعلى؛ التطبيق على المجلدات الفرعية يطبق القاعدة نفسها على المجلدات والمجموعات الفرعية.",
         'custom.weak': 'ضعيف',
         'custom.medium': 'متوسط',
         'custom.strong': 'قوي',
@@ -766,6 +784,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Fertig',
         'custom.pulse.recurse': 'Auf Unterordner anwenden',
         'custom.pulse.hint': 'Atmet das Symbol eines eingeklappten Arbeitsbereichs je nach Status, lässt sich jeder Status einzeln färben — nicht gesetzte folgen den offiziellen Farben. „Auf Unterordner anwenden“ erstreckt die Einstellungen auf die Unterordner und Arbeitsbereiche darunter.',
+        'custom.sort': "Sortierung",
+        'custom.sort.inherit': "Übergeordnet übernehmen",
+        'custom.sort.manual': "Manuell",
+        'custom.sort.updated': "Letzte Aktivität",
+        'custom.sort.recurse': 'Auf Unterordner anwenden',
+        'custom.sort.hint': "Letzte Aktivität stellt Einträge mit der neuesten Unterhaltung nach oben; „Auf Unterordner anwenden“ gilt auch für Unterordner und Untergruppen.",
         'custom.weak': 'Schwach',
         'custom.medium': 'Mittel',
         'custom.strong': 'Stark',
@@ -959,6 +983,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Terminé',
         'custom.pulse.recurse': 'Appliquer aux sous-dossiers',
         'custom.pulse.hint': "Quand un espace de travail replié contient des sessions avec un état, son icône respire selon l'état; chaque état se colore séparément — les états non définis suivent les couleurs officielles. « Appliquer aux sous-dossiers » étend les réglages aux sous-dossiers et espaces de travail en dessous.",
+        'custom.sort': "Tri",
+        'custom.sort.inherit': "Hériter du parent",
+        'custom.sort.manual': "Manuel",
+        'custom.sort.updated': "Dernière activité",
+        'custom.sort.recurse': 'Appliquer aux sous-dossiers',
+        'custom.sort.hint': "Dernière activité place en haut les entrées dont la conversation est la plus récente ; appliquer aux sous-dossiers étend la même règle aux sous-dossiers et sous-groupes.",
         'custom.weak': 'Faible',
         'custom.medium': 'Moyen',
         'custom.strong': 'Fort',
@@ -1152,6 +1182,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'पूर्ण',
         'custom.pulse.recurse': 'उपफ़ोल्डरों पर लागू करें',
         'custom.pulse.hint': 'जब समेटे कार्यक्षेत्र में स्थिति वाले सत्र हों, तो उसका चिह्न स्थिति के अनुसार साँस लेता है; हर स्थिति का रंग अलग सेट करें — अनसेट स्थितियाँ आधिकारिक रंगों का अनुसरण करती हैं। "उपफ़ोल्डरों पर लागू करें" सेटिंग को नीचे के उपफ़ोल्डरों और कार्यक्षेत्रों तक फैलाता है।',
+        'custom.sort': "क्रम",
+        'custom.sort.inherit': "मूल से लें",
+        'custom.sort.manual': "मैनुअल",
+        'custom.sort.updated': "नवीनतम गतिविधि",
+        'custom.sort.recurse': 'उपफ़ोल्डरों पर लागू करें',
+        'custom.sort.hint': "नवीनतम गतिविधि सबसे हाल की बातचीत वाले आइटम ऊपर रखती है; उपफ़ोल्डरों पर लागू करने से वही नियम उपफ़ोल्डरों और उपसमूहों पर भी लागू होता है।",
         'custom.weak': 'हल्का',
         'custom.medium': 'मध्यम',
         'custom.strong': 'तीव्र',
@@ -1345,6 +1381,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Selesai',
         'custom.pulse.recurse': 'Terapkan ke subfolder',
         'custom.pulse.hint': 'Saat ruang kerja terlipat memuat sesi dengan status, ikonnya bernapas per status; warnai tiap status secara terpisah — status yang tidak diisi mengikuti warna resmi. "Terapkan ke subfolder" menerapkan pengaturan ke subfolder dan ruang kerja di bawahnya.',
+        'custom.sort': "Urutan",
+        'custom.sort.inherit': "Ikuti induk",
+        'custom.sort.manual': "Manual",
+        'custom.sort.updated': "Aktivitas terbaru",
+        'custom.sort.recurse': 'Terapkan ke subfolder',
+        'custom.sort.hint': "Aktivitas terbaru menaruh item dengan percakapan paling baru di atas; terapkan ke subfolder memberlakukan aturan yang sama pada subfolder dan subgrup.",
         'custom.weak': 'Lemah',
         'custom.medium': 'Sedang',
         'custom.strong': 'Kuat',
@@ -1538,6 +1580,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Completato',
         'custom.pulse.recurse': 'Applica alle sottocartelle',
         'custom.pulse.hint': "Quando un'area di lavoro compressa contiene sessioni con uno stato, la sua icona respira per stato; ogni stato si colora separatamente — gli stati non impostati seguono i colori ufficiali. «Applica alle sottocartelle» estende le impostazioni alle sottocartelle e alle aree di lavoro sottostanti.",
+        'custom.sort': "Ordinamento",
+        'custom.sort.inherit': "Eredita dal genitore",
+        'custom.sort.manual': "Manuale",
+        'custom.sort.updated': "Attività recente",
+        'custom.sort.recurse': 'Applica alle sottocartelle',
+        'custom.sort.hint': "Attività recente mette in cima le voci con la conversazione più recente; applica alle sottocartelle estende la stessa regola a sottocartelle e sottogruppi.",
         'custom.weak': 'Debole',
         'custom.medium': 'Medio',
         'custom.strong': 'Forte',
@@ -1731,6 +1779,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': '完了',
         'custom.pulse.recurse': 'サブフォルダーへ適用',
         'custom.pulse.hint': '折りたたまれたワークスペースに状態を持つセッションがあるとき,アイコンは状態ごとに明滅します;状態ごとに個別に色を設定でき,未設定の状態は公式の色に従います。「サブフォルダーへ適用」で下のサブフォルダーとワークスペースにも同じ設定が広がります。',
+        'custom.sort': "並び順",
+        'custom.sort.inherit': "上位に従う",
+        'custom.sort.manual': "手動",
+        'custom.sort.updated': "最近の更新",
+        'custom.sort.recurse': 'サブフォルダーへ適用',
+        'custom.sort.hint': "最近の更新 = 最新の会話がある項目を上に表示します。サブフォルダーへ適用すると、サブフォルダーやサブグループにも同じ規則が適用されます。",
         'custom.weak': '弱',
         'custom.medium': '中',
         'custom.strong': '強',
@@ -1924,6 +1978,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': '완료',
         'custom.pulse.recurse': '하위 폴더에 적용',
         'custom.pulse.hint': '접힌 워크스페이스에 상태가 있는 세션이 있으면 아이콘이 상태별로 호흡합니다; 상태별로 색을 따로 지정할 수 있고, 지정하지 않은 상태는 공식 색을 따릅니다. 「하위 폴더에 적용」을 선택하면 아래 하위 폴더와 워크스페이스에도 같은 설정이 적용됩니다.',
+        'custom.sort': "정렬",
+        'custom.sort.inherit': "상위 따르기",
+        'custom.sort.manual': "수동",
+        'custom.sort.updated': "최근 업데이트",
+        'custom.sort.recurse': '하위 폴더에 적용',
+        'custom.sort.hint': "최근 업데이트 = 가장 최근 대화가 있는 항목을 위에 표시합니다. 하위 폴더에 적용하면 하위 폴더와 하위 그룹에도 같은 규칙이 적용됩니다.",
         'custom.weak': '약',
         'custom.medium': '중간',
         'custom.strong': '강',
@@ -2117,6 +2177,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Klaar',
         'custom.pulse.recurse': 'Toepassen op submappen',
         'custom.pulse.hint': 'Ademt het pictogram van een ingeklapte werkruimte per status, dan kan elke status apart gekleurd worden — niet ingestelde statussen volgen de officiële kleuren. „Toepassen op submappen“ zet de instellingen ook op de submappen en werkruimten eronder.',
+        'custom.sort': "Sortering",
+        'custom.sort.inherit': "Ouder volgen",
+        'custom.sort.manual': "Handmatig",
+        'custom.sort.updated': "Laatste activiteit",
+        'custom.sort.recurse': 'Toepassen op submappen',
+        'custom.sort.hint': "Laatste activiteit zet items met het nieuwste gesprek bovenaan; toepassen op submappen geldt ook voor submappen en subgroepen.",
         'custom.weak': 'Zwak',
         'custom.medium': 'Medium',
         'custom.strong': 'Sterk',
@@ -2310,6 +2376,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Ukończono',
         'custom.pulse.recurse': 'Zastosuj do podfolderów',
         'custom.pulse.hint': 'Gdy zwinięty obszar roboczy zawiera sesje ze stanem, jego ikona oddycha według stanu; każdy stan można kolorować osobno — nieustawione stosują kolory oficjalne. „Zastosuj do podfolderów“ rozszerza ustawienia na podfoldery i obszary robocze poniżej.',
+        'custom.sort': "Sortowanie",
+        'custom.sort.inherit': "Dziedzicz po nadrzędnym",
+        'custom.sort.manual': "Ręcznie",
+        'custom.sort.updated': "Ostatnia aktywność",
+        'custom.sort.recurse': 'Zastosuj do podfolderów',
+        'custom.sort.hint': "Ostatnia aktywność stawia na górze elementy z najnowszą rozmową; zastosowanie do podfolderów rozciąga tę zasadę na podfoldery i podgrupy.",
         'custom.weak': 'Słaby',
         'custom.medium': 'Średni',
         'custom.strong': 'Silny',
@@ -2503,6 +2575,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Concluído',
         'custom.pulse.recurse': 'Aplicar às subpastas',
         'custom.pulse.hint': 'Quando um espaço de trabalho recolhido tem sessões com status, o ícone dele respira por status; cada status pode ter cor própria — os não definidos seguem as cores oficiais. "Aplicar às subpastas" estende as configurações às subpastas e espaços de trabalho abaixo.',
+        'custom.sort': "Ordenação",
+        'custom.sort.inherit': "Herdar do pai",
+        'custom.sort.manual': "Manual",
+        'custom.sort.updated': "Atividade recente",
+        'custom.sort.recurse': 'Aplicar às subpastas',
+        'custom.sort.hint': "Atividade recente coloca no topo os itens com a conversa mais recente; aplicar às subpastas estende a mesma regra a subpastas e subgrupos.",
         'custom.weak': 'Fraco',
         'custom.medium': 'Médio',
         'custom.strong': 'Forte',
@@ -2696,6 +2774,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Завершено',
         'custom.pulse.recurse': 'Применить к подпапкам',
         'custom.pulse.hint': 'Когда у свёрнутой рабочей области есть сессии с состоянием, значок пульсирует по состоянию; каждое состояние окрашивается отдельно — не заданные следуют официальным цветам. «Применить к подпапкам» распространяет настройки на подпапки и рабочие области ниже.',
+        'custom.sort': "Сортировка",
+        'custom.sort.inherit': "Как у родителя",
+        'custom.sort.manual': "Вручную",
+        'custom.sort.updated': "Последняя активность",
+        'custom.sort.recurse': 'Применить к подпапкам',
+        'custom.sort.hint': "Последняя активность поднимает наверх элементы с самым свежим диалогом; применение к подпапкам распространяет то же правило на подпапки и подгруппы.",
         'custom.weak': 'Слабо',
         'custom.medium': 'Средне',
         'custom.strong': 'Сильно',
@@ -2889,6 +2973,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Klar',
         'custom.pulse.recurse': 'Tillämpa på undermappar',
         'custom.pulse.hint': 'Andas ikonen för en ihopfälld arbetsyta per status, kan varje status färgas separat — oinställda statusar följer de officiella färgerna. „Tillämpa på undermappar“ utökar inställningarna till undermapparna och arbetsytor nedanför.',
+        'custom.sort': "Sortering",
+        'custom.sort.inherit': "Ärv från förälder",
+        'custom.sort.manual': "Manuell",
+        'custom.sort.updated': "Senaste aktivitet",
+        'custom.sort.recurse': 'Tillämpa på undermappar',
+        'custom.sort.hint': "Senaste aktivitet placerar objekten med den nyaste konversationen överst; tillämpa på undermappar gäller även undermappar och undergrupper.",
         'custom.weak': 'Svag',
         'custom.medium': 'Medium',
         'custom.strong': 'Stark',
@@ -3082,6 +3172,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'เสร็จแล้ว',
         'custom.pulse.recurse': 'ใช้กับโฟลเดอร์ย่อย',
         'custom.pulse.hint': 'เมื่อพื้นที่ทำงานที่ย่ออยู่มีเซสชันที่มีสถานะ ไอคอนจะหายใจแยกตามสถานะ; ตั้งสีแต่ละสถานะได้แยกกัน — สถานะที่ไม่ได้ตั้งจะตามสีทางการ; "ใช้กับโฟลเดอร์ย่อย" ขยายการตั้งค่าไปยังโฟลเดอร์ย่อยและพื้นที่ทำงานด้านล่าง',
+        'custom.sort': "การเรียงลำดับ",
+        'custom.sort.inherit': "ตามระดับบน",
+        'custom.sort.manual': "กำหนดเอง",
+        'custom.sort.updated': "อัปเดตล่าสุด",
+        'custom.sort.recurse': 'ใช้กับโฟลเดอร์ย่อย',
+        'custom.sort.hint': "อัปเดตล่าสุดจะวางรายการที่มีบทสนทนาล่าสุดไว้บนสุด การใช้กับโฟลเดอร์ย่อยจะใช้กฎเดียวกันกับโฟลเดอร์ย่อยและกลุ่มย่อยด้วย",
         'custom.weak': 'อ่อน',
         'custom.medium': 'ปานกลาง',
         'custom.strong': 'แรง',
@@ -3275,6 +3371,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Tamamlandı',
         'custom.pulse.recurse': 'Alt klasörlere uygula',
         'custom.pulse.hint': 'Katlanmış bir çalışma alanı durumu olan oturumlar içerdiğinde simgesi duruma göre nefes alır; her durum ayrı renklendirilebilir — ayarlanmayanlar resmi renkleri izler. "Alt klasörlere uygula" ayarları altındaki alt klasörlere ve çalışma alanlarına genişletir.',
+        'custom.sort': "Sıralama",
+        'custom.sort.inherit': "Üstten devral",
+        'custom.sort.manual': "Elle",
+        'custom.sort.updated': "Son güncelleme",
+        'custom.sort.recurse': 'Alt klasörlere uygula',
+        'custom.sort.hint': "Son güncelleme, en yeni sohbete sahip öğeleri en üste koyar; alt klasörlere uygula aynı kuralı alt klasörler ve alt gruplar için de geçerli kılar.",
         'custom.weak': 'Zayıf',
         'custom.medium': 'Orta',
         'custom.strong': 'Güçlü',
@@ -3468,6 +3570,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': 'Đã hoàn thành',
         'custom.pulse.recurse': 'Áp dụng cho thư mục con',
         'custom.pulse.hint': 'Khi một không gian làm việc thu gọn có phiên mang trạng thái, biểu tượng của nó thở theo từng trạng thái; mỗi trạng thái tô màu riêng — trạng thái chưa đặt theo màu chính thức. "Áp dụng cho thư mục con" mở rộng thiết lập xuống các thư mục con và không gian làm việc bên dưới.',
+        'custom.sort': "Sắp xếp",
+        'custom.sort.inherit': "Theo cấp trên",
+        'custom.sort.manual': "Thủ công",
+        'custom.sort.updated': "Cập nhật gần nhất",
+        'custom.sort.recurse': 'Áp dụng cho thư mục con',
+        'custom.sort.hint': "Cập nhật gần nhất đưa các mục có cuộc trò chuyện mới nhất lên đầu; áp dụng cho thư mục con sẽ áp dụng cùng quy tắc cho thư mục con và nhóm con.",
         'custom.weak': 'Nhẹ',
         'custom.medium': 'Vừa',
         'custom.strong': 'Mạnh',
@@ -3661,6 +3769,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': '已完成',
         'custom.pulse.recurse': '應用到子目錄',
         'custom.pulse.hint': '被收起嘅工作區入面有帶狀態嘅對話嗰陣,容器行嘅圖示會按狀態呼吸;每個狀態可以單獨設定顏色,無設定嘅狀態跟隨官方色;剔咗「應用到子目錄」之後,分組下面嘅子分組同工作區都會沿用同一設定。',
+        'custom.sort': "排序",
+        'custom.sort.inherit': "跟隨上級",
+        'custom.sort.manual': "手動排序",
+        'custom.sort.updated': "最近更新",
+        'custom.sort.recurse': '應用到子目錄',
+        'custom.sort.hint': "按最後更新時間 = 該目錄下最近有對話的排在最上面;遞歸 = 子目錄 / 子分組也按同一規則排序。",
         'custom.weak': '弱',
         'custom.medium': '中',
         'custom.strong': '強',
@@ -3854,6 +3968,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': '已完成',
         'custom.pulse.recurse': '應用到子目錄',
         'custom.pulse.hint': '被收起嘅工作區入面有帶狀態嘅對話嗰陣,容器行嘅圖示會按狀態呼吸;每個狀態可以單獨設定顏色,無設定嘅狀態跟隨官方色;剔咗「應用到子目錄」之後,分組下面嘅子分組同工作區都會沿用同一設定。',
+        'custom.sort': "排序",
+        'custom.sort.inherit': "跟隨上級",
+        'custom.sort.manual': "手動排序",
+        'custom.sort.updated': "最近更新",
+        'custom.sort.recurse': '應用到子目錄',
+        'custom.sort.hint': "按最後更新時間 = 該目錄下最近有對話的排在最上面;遞歸 = 子目錄 / 子分組也按同一規則排序。",
         'custom.weak': '弱',
         'custom.medium': '中',
         'custom.strong': '強',
@@ -4047,6 +4167,12 @@ window.__ModuleLoader__.load({
         'custom.pulse.done': '已完成',
         'custom.pulse.recurse': '套用到子目錄',
         'custom.pulse.hint': '被收合的工作區裡有帶狀態的工作階段時,容器列的圖示會按狀態呼吸;每個狀態可個別設定顏色,未設定的狀態跟隨官方色;勾選「套用到子目錄」後,群組下面的子群組與工作區都會沿用同一設定。',
+        'custom.sort': "排序",
+        'custom.sort.inherit': "跟隨上層",
+        'custom.sort.manual': "手動排序",
+        'custom.sort.updated': "最近更新",
+        'custom.sort.recurse': '套用到子目錄',
+        'custom.sort.hint': "按最後更新時間 = 該目錄下最近有對話的排在最上面;遞迴 = 子目錄 / 子分組也按同一規則排序。",
         'custom.weak': '弱',
         'custom.medium': '中',
         'custom.strong': '強',
@@ -6776,6 +6902,39 @@ window.__ModuleLoader__.load({
     }
     const pulseRank = (state) => (state ? (PULSE_RANK[state] || 0) : 0)
 
+    // v0.39.0: per-row SORT setting (Customize dialog → 排序). Stored on the
+    // styling entry as `sort: { by: 'manual' | 'updated', recurse?: true }`.
+    //   by 'updated' = children ordered by the latest activity in their subtree
+    //                  (newest first); 'manual' = the existing order.
+    //   recurse      = the same rule flows down to descendants (a descendant's
+    //                  own pick overrides it).
+    // Absent key = inherit from the nearest recurse-marked ancestor (or manual
+    // at the top). Draft shape: { by: '' | 'manual' | 'updated', recurse }.
+    const sortPickOf = (entry) => {
+      const raw = entry && entry.sort
+      if (!raw || typeof raw !== 'object') return null
+      if (raw.by !== 'manual' && raw.by !== 'updated') return null
+      const out = { by: raw.by }
+      if (raw.recurse === true) out.recurse = true
+      return out
+    }
+    const normalizeSortDraft = (raw) => {
+      const pick = sortPickOf({ sort: raw }) || {}
+      return { by: pick.by || '', recurse: pick.recurse === true }
+    }
+    const sameSortDraft = (a, b) => {
+      const x = a && typeof a === 'object' ? a : {}
+      const y = b && typeof b === 'object' ? b : {}
+      return (x.by || '') === (y.by || '') && !!x.recurse === !!y.recurse
+    }
+    const sortEntryFromDraft = (draft) => {
+      const src = draft && typeof draft === 'object' ? draft : {}
+      if (src.by !== 'manual' && src.by !== 'updated') return undefined
+      const out = { by: src.by }
+      if (src.recurse === true) out.recurse = true
+      return out
+    }
+
     // `color` (v0.37.5): a row's Customize "status glow" pick. The span's own
     // inline var would shadow any row-level override, so the pick must arrive
     // here explicitly — absent, the official state color applies.
@@ -7334,7 +7493,7 @@ window.__ModuleLoader__.load({
      * derives the contrasting pole from the effective font color, so a palette
      * flip keeps working without a re-render.
      */
-    function AppearanceControls({ value, onChange, allowIcon, allowPulse, allowRecurse, t }) {
+    function AppearanceControls({ value, onChange, allowIcon, allowPulse, allowRecurse, allowSort, t }) {
       const appearance = readAppearance(value)
       // Subscribe to the theme flip: a row may carry an `auto:N` token, and the
       // controls must show/preview the colour that token paints right now.
@@ -7356,6 +7515,10 @@ window.__ModuleLoader__.load({
       const rawPulse = value && value.pulse && typeof value.pulse === 'object' ? value.pulse : {}
       const pulseOf = (state) => (typeof rawPulse[state] === 'string' && colorToRgb(rawPulse[state]) ? rawPulse[state] : '')
       const patchPulseState = (state, next) => patch({ pulse: { ...rawPulse, [state]: next } })
+      // v0.39.0 per-row sort pick: { by: '' | 'manual' | 'updated', recurse }.
+      // '' = inherit from a recurse-marked ancestor (or the manual default).
+      const sortDraft = normalizeSortDraft(value && value.sort)
+      const patchSort = (next) => patch({ sort: { ...sortDraft, ...next } })
       // The glyph this choice actually resolves to on THIS host: a value saved
       // before the host renamed its icon set still highlights a real cell.
       const activeGlyph = resolveIconName(iconMode)
@@ -7562,6 +7725,32 @@ window.__ModuleLoader__.load({
           ) : null,
           E('div', { className: 'bw-hint' }, t('custom.pulse.hint')),
         ) : null,
+        // v0.39.0: per-row SORT — the children of this directory (sub-folders,
+        // workspaces, sessions) ordered by their latest activity, or left in
+        // the manual order. "Inherit" keeps whatever a recurse-marked ancestor
+        // decided; the checkbox extends this row's rule to its descendants.
+        allowSort ? E('div', { className: 'bw-field' },
+          t('custom.sort'),
+          E('div', { className: 'bw-seg' },
+            [['', t('custom.sort.inherit')], ['manual', t('custom.sort.manual')], ['updated', t('custom.sort.updated')]].map(([mode, label]) =>
+              E('button', {
+                key: mode || 'inherit',
+                type: 'button',
+                className: cls('bw-seg-btn', sortDraft.by === mode && 'bw-seg-btn-active'),
+                onClick: () => patchSort({ by: mode }),
+              }, label)),
+          ),
+          E('label', { className: 'bw-pulse-recurse' },
+            E('input', {
+              type: 'checkbox',
+              checked: sortDraft.recurse === true,
+              disabled: sortDraft.by === '',
+              onChange: (e) => patchSort({ recurse: e.target.checked }),
+            }),
+            t('custom.sort.recurse'),
+          ),
+          E('div', { className: 'bw-hint' }, t('custom.sort.hint')),
+        ) : null,
         E('div', { className: 'bw-field' },
           t('custom.preview'),
           E('div', {
@@ -7610,8 +7799,12 @@ window.__ModuleLoader__.load({
       const allowPulse = kind === 'folder' || kind === 'workspace' || kind === 'pgroup' || kind === 'sgroup'
       // Recurse only means something on rows that have descendants.
       const allowRecurse = kind === 'folder' || kind === 'pgroup'
+      // v0.39.0: sort is offered for rows that own children — folders, project
+      // groups, workspaces (their sessions) and session sub-groups.
+      const allowSort = kind === 'folder' || kind === 'pgroup' || kind === 'workspace' || kind === 'sgroup'
       const fallback = readAppearance(defaults)
       const fallbackPulse = normalizePulseDraft(defaults && defaults.pulse)
+      const fallbackSort = normalizeSortDraft(defaults && defaults.sort)
       const [draft, setDraft] = React.useState(DEFAULT_APPEARANCE)
       // The seed reads the CURRENT initial through a ref, and the effect keys
       // on the edited row (seedKey) instead of the initial object: the owner
@@ -7629,12 +7822,14 @@ window.__ModuleLoader__.load({
           ...base,
           icon: (seed && seed.icon) || 'solid',
           pulse: normalizePulseDraft(seed && seed.pulse),
+          sort: normalizeSortDraft(seed && seed.sort),
         })
       }, [open, seedKey])
       if (!open) return null
       const unchanged = APPEARANCE_FIELDS.every((field) => draft[field] === fallback[field])
         && (!allowIcon || (draft.icon || 'solid') === 'solid')
         && (!allowPulse || samePulseDraft(draft.pulse, fallbackPulse))
+        && (!allowSort || sameSortDraft(draft.sort, fallbackSort))
       const commit = () => {
         const entry = {
           color: draft.color,
@@ -7648,6 +7843,8 @@ window.__ModuleLoader__.load({
           // disappearing IS the auto behavior (pulseEntryFromDraft returns
           // undefined when every state is unset).
           ...(allowPulse ? { pulse: pulseEntryFromDraft(draft.pulse) } : {}),
+          // v0.39.0: the per-row sort pick — absent when "inherit" (the default).
+          ...(allowSort ? { sort: sortEntryFromDraft(draft.sort) } : {}),
         }
         onChange(unchanged ? null : entry)
         onClose()
@@ -7674,10 +7871,11 @@ window.__ModuleLoader__.load({
             // The same holds for pulse: readAppearance drops it, so the
             // reducer must carry the previous pick object forward across
             // patches of unrelated fields (color/glow/...) or it would reset.
-            onChange: (patch) => setDraft((prev) => ({ ...readAppearance(prev), pulse: prev.pulse && typeof prev.pulse === 'object' ? prev.pulse : { warning: '', ongoing: '', done: '', recurse: false }, ...patch, icon: patch.icon || prev.icon || 'solid' })),
+            onChange: (patch) => setDraft((prev) => ({ ...readAppearance(prev), pulse: prev.pulse && typeof prev.pulse === 'object' ? prev.pulse : { warning: '', ongoing: '', done: '', recurse: false }, sort: prev.sort && typeof prev.sort === 'object' ? prev.sort : { by: '', recurse: false }, ...patch, icon: patch.icon || prev.icon || 'solid' })),
             allowIcon,
             allowPulse,
             allowRecurse,
+            allowSort,
             t,
           }),
         ),
@@ -9073,6 +9271,65 @@ window.__ModuleLoader__.load({
         return pinnedPartition(out)
       }
 
+      // v0.39.0: per-row SORT (Customize → 排序). A row's `sort` pick orders its
+      // children: 'updated' = newest activity first, 'manual' = the existing
+      // order. `recurse` lets the rule flow to descendants; a descendant's own
+      // pick overrides it. The timestamp is the same `updatedAt` the row's
+      // relative time shows — the latest visible session in the subtree.
+      let latestAtCache = null
+      const latestAtOfWorkspaceId = (workspaceId) => {
+        if (!latestAtCache) {
+          latestAtCache = new Map()
+          for (const w of items || []) {
+            let max = 0
+            for (const row of sessionsOf(w)) if (row.updatedAt > max) max = row.updatedAt
+            latestAtCache.set(w.workspaceId, max)
+          }
+        }
+        return latestAtCache.get(workspaceId) || 0
+      }
+      const latestAtOfWorkspaceEntry = (entry) => {
+        const ws = entry && entry.workspace ? entry.workspace : entry
+        let max = latestAtOfWorkspaceId(ws && ws.workspaceId)
+        if (entry && entry.sub) max = Math.max(max, latestAtOfLevel(entry.sub))
+        return max
+      }
+      const latestAtOfFolderNode = (node) => {
+        if (!node) return 0
+        if (node.kind === 'ws') return latestAtOfWorkspaceEntry(node.workspace)
+        let max = 0
+        for (const f of node.folders || []) max = Math.max(max, latestAtOfFolderNode(f))
+        for (const w of node.workspaces || []) max = Math.max(max, latestAtOfWorkspaceEntry(w))
+        return max
+      }
+      const latestAtOfLevel = (level) => {
+        if (!level) return 0
+        let max = 0
+        for (const f of level.folders || []) max = Math.max(max, latestAtOfFolderNode(f))
+        for (const w of level.workspaces || []) max = Math.max(max, latestAtOfWorkspaceEntry(w))
+        return max
+      }
+      const latestAtOfSessionNode = (node) => {
+        let max = 0
+        for (const s of node.sessions || []) if (s.updatedAt > max) max = s.updatedAt
+        for (const g of node.groups || []) max = Math.max(max, latestAtOfSessionNode(g))
+        return max
+      }
+      const sortKidsByLatest = (kids) => kids.slice().sort((a, b) => {
+        const ka = a.kind === 'folder' ? latestAtOfFolderNode(a.item) : latestAtOfWorkspaceEntry(a.item)
+        const kb = b.kind === 'folder' ? latestAtOfFolderNode(b.item) : latestAtOfWorkspaceEntry(b.item)
+        return kb - ka
+      })
+      const sortSessionsByUpdated = (rows) => {
+        const sorted = rows.slice().sort((a, b) => (b.updatedAt - a.updatedAt) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+        const pin = currentId !== undefined && sorted.find((row) => row.id === currentId && row.blank)
+        if (pin) {
+          const at = sorted.indexOf(pin)
+          if (at > 0) { sorted.splice(at, 1); sorted.unshift(pin) }
+        }
+        return pinnedPartition(sorted)
+      }
+
       // Search flattens BOTH layers depth-first: every workspace (top level,
       // name groups, disk-nested levels alike) becomes an independent
       // candidate row; matches render at the top level. The name-group
@@ -9917,19 +10174,22 @@ window.__ModuleLoader__.load({
 
       /* ---------------------------- rows ----------------------------- */
 
-      const renderSessionTree = (workspace, depth) => {
+      const renderSessionTree = (workspace, depth, effSort) => {
         // Folder semantics: a closed workspace shows no sessions at all (the
         // row keeps its count badge); an open one shows the full session tree.
         if (!searching && !sessionsOpenOf(workspace.workspaceId)) return []
-        const full = sessionsOf(workspace)
+        let full = sessionsOf(workspace)
         if (full.length === 0 && !hasDeclared(sessFolders, workspace.workspaceId)) return []
+        // v0.39.0: per-row sort — newest activity first, BEFORE the quota so
+        // the visible five are the five most recent.
+        if (effSort && effSort.by === 'updated') full = sortSessionsByUpdated(full)
         // Issue #8 progressive listing: quota the IDLE rows of this folder
         // (attention rows stay visible — see limitSessionsForRender); one
         // overflow row hides the rest until clicked. SEARCH bypasses the
         // quota entirely (v0.36.2: a matched project shows its FULL session
         // record), and the current session is passed so it is never folded.
         const limited = limitSessionsForRender(full, searching ? 0 : sessionLimit, limitLifted[workspace.workspaceId], currentId)
-        const out = renderSessionNode(buildSessionTree(limited.rows, sessionSlash, sessFolders, workspace.workspaceId), workspace.workspaceId, depth)
+        const out = renderSessionNode(buildSessionTree(limited.rows, sessionSlash, sessFolders, workspace.workspaceId), workspace.workspaceId, depth, effSort)
         if (limited.hidden > 0) {
           out.push(E('button', {
             key: 'lim-' + workspace.workspaceId,
@@ -9941,15 +10201,23 @@ window.__ModuleLoader__.load({
         }
         return out
       }
-      const renderSessionNode = (node, workspaceId, depth) => {
+      const renderSessionNode = (node, workspaceId, depth, parentSort) => {
         // v0.36.2: search renders the FULL session record — the old pruner
         // filtered every non-matching branch, so a workspace that matched by
         // NAME showed zero sessions ("the project cannot be expanded").
         // Groups stay force-open while searching (the invariant).
         const out = []
-        for (const group of node.groups) {
+        // v0.39.0: per-row sort — the owning container's effective sort orders
+        // its session groups (by their newest session) and its sessions.
+        const byUpdated = !!(parentSort && parentSort.by === 'updated')
+        const groups = byUpdated ? node.groups.slice().sort((a, b) => latestAtOfSessionNode(b) - latestAtOfSessionNode(a)) : node.groups
+        const sessions = byUpdated ? pinnedPartition(node.sessions.slice().sort((a, b) => (b.updatedAt - a.updatedAt) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) : node.sessions
+        for (const group of groups) {
           const key = workspaceId + '|' + group.path
           const open = searching || sessionGroupOpen(key)
+          const ownSort = sortPickOf(styleEntry('sgroup:' + key))
+          const inheritedSort = parentSort && parentSort.recurse ? parentSort : null
+          const effSort = ownSort || inheritedSort || null
           out.push(E(SessionGroupRow, {
             key: 'sg-' + key,
             name: group.name,
@@ -9964,13 +10232,13 @@ window.__ModuleLoader__.load({
             custStyle: rowStyleOf('sgroup:' + workspaceId + '|' + group.path),
             t,
           }))
-          if (open) out.push(...renderSessionNode(group, workspaceId, depth + 1))
+          if (open) out.push(...renderSessionNode(group, workspaceId, depth + 1, effSort))
         }
-        for (const s of node.sessions) out.push(renderSessionRow(s, depth, workspaceId))
+        for (const s of sessions) out.push(renderSessionRow(s, depth, workspaceId, byUpdated))
         return out
       }
 
-      const renderSessionRow = (session, depth, workspaceId) => E(SessionRow, {
+      const renderSessionRow = (session, depth, workspaceId, sortedByUpdated) => E(SessionRow, {
         key: session.id,
         node: session,
         depth,
@@ -9978,7 +10246,9 @@ window.__ModuleLoader__.load({
         now,
         onOpen: (id) => open(id),
         onContextMenu: (e) => openCtx('session', session, e),
-        dropHalf: workspaceId && !session.archived ? sessDropHalf(session.id) : null,
+        // v0.39.0: a recency-sorted list has no meaningful drop anchor — the
+        // very next render re-sorts it (same rule as the global orderBy).
+        dropHalf: workspaceId && !session.archived && !sortedByUpdated ? sessDropHalf(session.id) : null,
         dragEvents: workspaceId && !session.archived ? sessionDragEvents(session, workspaceId) : undefined,
         custStyle: rowStyleOf('session:' + session.id),
         sessionActions,
@@ -10022,10 +10292,15 @@ window.__ModuleLoader__.load({
        * offered only here. Rows that cannot be binned carry `__bwNoPg` in
        * their ctx payload and a '' drag pg.
        */
-      const renderWorkspaceEntry = (entry, depth, pulse, allowPg = true, inheritedPulse) => {
+      const renderWorkspaceEntry = (entry, depth, pulse, allowPg = true, inheritedPulse, inheritedSort) => {
         const { workspace } = entry
         if (!workspaceVisible(workspace)) return []
         const count = countSessionTree(buildSessionTree(sessionsOf(workspace), sessionSlash, sessFolders, workspace.workspaceId))
+        // v0.39.0: per-row sort — own pick wins, else the recurse-marked
+        // ancestor's; `childSort` is what descendants inherit.
+        const ownSort = sortPickOf(styleEntry('workspace:' + workspace.workspaceId))
+        const effSort = ownSort || inheritedSort || null
+        const childSort = effSort && effSort.recurse ? effSort : null
         const rows = [E(WorkspaceRow, {
           key: 'ws-' + workspace.workspaceId,
           workspace,
@@ -10064,9 +10339,9 @@ window.__ModuleLoader__.load({
         if (workspace.sub && !searching && sessionsOpenOf(workspace.workspaceId)) {
           // Workspace rows have no recurse checkbox of their own — the pick
           // inherited from a recurse-marked ancestor flows through unchanged.
-          rows.push(...renderLevelRows(workspace.sub, depth + 1, inheritedPulse, 'sub:' + workspace.workspaceId))
+          rows.push(...renderLevelRows(workspace.sub, depth + 1, inheritedPulse, 'sub:' + workspace.workspaceId, effSort, childSort))
         }
-        rows.push(...renderSessionTree(workspace, depth + 1))
+        rows.push(...renderSessionTree(workspace, depth + 1, effSort))
         return rows
       }
 
@@ -10135,39 +10410,44 @@ window.__ModuleLoader__.load({
        */
       // The entry that holds the current session never folds (keepOf below).
       const kidHoldsCurrent = (kid) => (kid.kind === 'folder' ? subHasCurrent(kid.item) : wsHasCurrent(kid.item))
-      const renderContainerChildren = (node, depth, allowPg, childPulse, idPath) => {
+      const renderContainerChildren = (node, depth, allowPg, childPulse, idPath, effSort, childSort) => {
         const kids = []
         for (const folder of node.folders) kids.push({ kind: 'folder', item: folder })
         for (const workspace of node.workspaces) kids.push({ kind: 'ws', item: workspace })
+        // v0.39.0: per-row sort — newest activity first, BEFORE the quota so
+        // the visible five are the five most recent. Folders and workspaces
+        // interleave by their subtree's latest timestamp.
+        const ordered = effSort && effSort.by === 'updated' ? sortKidsByLatest(kids) : kids
         const key = 'children:' + idPath
-        const capped = capChildren(key, kids, kidHoldsCurrent)
+        const capped = capChildren(key, ordered, kidHoldsCurrent)
         const out = []
         for (const kid of capped.entries) {
-          if (kid.kind === 'folder') out.push(...renderPlainFolder(kid.item, depth, allowPg, childPulse))
-          else out.push(...renderWorkspaceEntry({ workspace: kid.item }, depth, wsPulseOf(kid.item), allowPg, childPulse))
+          if (kid.kind === 'folder') out.push(...renderPlainFolder(kid.item, depth, allowPg, childPulse, childSort))
+          else out.push(...renderWorkspaceEntry({ workspace: kid.item }, depth, wsPulseOf(kid.item), allowPg, childPulse, childSort))
         }
         if (capped.hidden > 0) out.push(moreChildrenRow(key, depth, capped.hidden))
         return out
       }
 
-      const renderLevelRows = (level, depth, inheritedPulse, limitKey) => {
+      const renderLevelRows = (level, depth, inheritedPulse, limitKey, effSort, childSort) => {
         const rows = []
         // A disk-sub level: every workspace here is disk-nested under its
         // parent — never project-group assignable (allowPg=false).
         const entries = []
         for (const folder of level.folders) entries.push({ kind: 'folder', item: folder })
         for (const workspace of level.workspaces) entries.push({ kind: 'ws', item: workspace })
-        const capped = limitKey ? capChildren(limitKey, entries, kidHoldsCurrent) : { entries, hidden: 0 }
+        const ordered = effSort && effSort.by === 'updated' ? sortKidsByLatest(entries) : entries
+        const capped = limitKey ? capChildren(limitKey, ordered, kidHoldsCurrent) : { entries: ordered, hidden: 0 }
         for (const entry of capped.entries) {
-          if (entry.kind === 'folder') rows.push(...renderPlainFolder(entry.item, depth, false, inheritedPulse))
-          else rows.push(...renderWorkspaceEntry({ workspace: entry.item }, depth, wsPulseOf(entry.item), false, inheritedPulse))
+          if (entry.kind === 'folder') rows.push(...renderPlainFolder(entry.item, depth, false, inheritedPulse, childSort))
+          else rows.push(...renderWorkspaceEntry({ workspace: entry.item }, depth, wsPulseOf(entry.item), false, inheritedPulse, childSort))
         }
         if (capped.hidden > 0) rows.push(moreChildrenRow(limitKey, depth, capped.hidden))
         return rows
       }
 
-      const renderPlainFolder = (node, depth, allowPg = true, inheritedPulse) => {
-        if (node.kind === 'ws') return renderWorkspaceEntry({ workspace: node.workspace }, depth, wsPulseOf(node.workspace), allowPg, inheritedPulse)
+      const renderPlainFolder = (node, depth, allowPg = true, inheritedPulse, inheritedSort) => {
+        if (node.kind === 'ws') return renderWorkspaceEntry({ workspace: node.workspace }, depth, wsPulseOf(node.workspace), allowPg, inheritedPulse, inheritedSort)
         // Project-group bin (v0.36.0): same folder shape, store-driven
         // membership. Identity keys live in the 'pgroup:' namespace so a
         // same-named name folder at the root never shares expansion, styling
@@ -10184,6 +10464,10 @@ window.__ModuleLoader__.load({
           // the nearest recurse-marked ancestor) flows through.
           const ownPulse = pulsePickOf(styleEntry('pgroup:' + node.path))
           const childPulse = ownPulse && ownPulse.recurse ? ownPulse : inheritedPulse
+          // v0.39.0: per-row sort — same own-wins / recurse-inherits rule.
+          const ownSort = sortPickOf(styleEntry('pgroup:' + node.path))
+          const effSort = ownSort || inheritedSort || null
+          const childSort = effSort && effSort.recurse ? effSort : null
           const rows = [E(FolderRow, {
             key: 'pg-' + idPath,
             node,
@@ -10203,7 +10487,7 @@ window.__ModuleLoader__.load({
           if (expanded) {
             // v0.38.6: children ride the same quota as sessions — the first
             // 5 entries, the rest behind one "more" row.
-            rows.push(...renderContainerChildren(node, depth + 1, true, childPulse, idPath))
+            rows.push(...renderContainerChildren(node, depth + 1, true, childPulse, idPath, effSort, childSort))
           }
           return rows
         }
@@ -10217,6 +10501,10 @@ window.__ModuleLoader__.load({
         // v0.37.6 recurse (same rule as the pg branch above).
         const ownPulse = pulsePickOf(styleEntry('folder:' + idPath))
         const childPulse = ownPulse && ownPulse.recurse ? ownPulse : inheritedPulse
+        // v0.39.0: per-row sort — same own-wins / recurse-inherits rule.
+        const ownSort = sortPickOf(styleEntry('folder:' + idPath))
+        const effSort = ownSort || inheritedSort || null
+        const childSort = effSort && effSort.recurse ? effSort : null
         const rows = [E(FolderRow, {
           key: 'f-' + idPath,
           node,
@@ -10235,7 +10523,7 @@ window.__ModuleLoader__.load({
         if (expanded) {
           // v0.38.6: children ride the same quota as sessions (see
           // renderContainerChildren).
-          rows.push(...renderContainerChildren(node, depth + 1, allowPg, childPulse, idPath))
+          rows.push(...renderContainerChildren(node, depth + 1, allowPg, childPulse, idPath, effSort, childSort))
         }
         return rows
       }
@@ -11274,6 +11562,8 @@ window.__ModuleLoader__.load({
                 // not an appearance field), so the dialog seeds it from the
                 // raw entry here.
                 pulse: (styleEntry(customize.entryKey) || {}).pulse || '',
+                // v0.39.0: the per-row sort pick (not an appearance field).
+                sort: (styleEntry(customize.entryKey) || {}).sort || '',
               }
             : undefined,
           onChange: (style) => { if (customize) shared.setStyling(customize.entryKey, style) },

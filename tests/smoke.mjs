@@ -685,10 +685,10 @@ test('customize: per-state pulse rides the render chain with recurse threading (
     'both folder branches compute the subtree pick')
   // v0.38.6: the folder branches hand their children to the shared quota
   // renderer, which forwards the pick unchanged (see the listing-quota test).
-  assert.match(text, /renderContainerChildren\(node, depth \+ 1, true, childPulse, idPath\)/)
-  assert.match(text, /renderContainerChildren\(node, depth \+ 1, allowPg, childPulse, idPath\)/)
-  assert.match(text, /renderWorkspaceEntry\(\{ workspace: kid\.item \}, depth, wsPulseOf\(kid\.item\), allowPg, childPulse\)/)
-  assert.match(text, /renderLevelRows\(workspace\.sub, depth \+ 1, inheritedPulse, 'sub:' \+ workspace\.workspaceId\)/,
+  assert.match(text, /renderContainerChildren\(node, depth \+ 1, true, childPulse, idPath, effSort, childSort\)/)
+  assert.match(text, /renderContainerChildren\(node, depth \+ 1, allowPg, childPulse, idPath, effSort, childSort\)/)
+  assert.match(text, /renderWorkspaceEntry\(\{ workspace: kid\.item \}, depth, wsPulseOf\(kid\.item\), allowPg, childPulse, childSort\)/)
+  assert.match(text, /renderLevelRows\(workspace\.sub, depth \+ 1, inheritedPulse, 'sub:' \+ workspace\.workspaceId, effSort, childSort\)/,
     'a workspace passes the inherited pick — and its own limit key — to its disk-sub level')
   // Dialog wiring: seeding normalizes (legacy strings included), the reducer
   // carries the pick object forward, "follow status everywhere" commits absent.
@@ -700,6 +700,66 @@ test('customize: per-state pulse rides the render chain with recurse threading (
     'the commit runs through pulseEntryFromDraft (absent key = auto)')
   // Preview: one breathing dot per state in its effective color.
   assert.match(text, /className: 'bw-preview-pulse bw-pulse'/, 'the preview breathes one dot per state')
+})
+
+/**
+ * Per-row SORT (v0.39.0, user: 「目录个性化的设置弹窗里面帮忙加一个排序的设置…按照
+ * 地市内最新对话的最后一次更新时间排序还是手动排序…还可以勾选是否递归」). The
+ * Customize dialog gains a sort pick stored on the styling entry as
+ * `sort: { by: 'manual' | 'updated', recurse? }`; the render chain orders a
+ * row's children (sub-folders, workspaces, sessions) by the latest activity in
+ * their subtree, newest first, and `recurse` lets the rule flow down.
+ */
+test('customize: per-row sort — helpers, dialog wiring, render threading (v0.39.0)', () => {
+  const text = read('src/client.js')
+  // Helpers: round trip + validation (evaluated verbatim, like the pulse test).
+  const start = text.indexOf('const sortPickOf =')
+  const stop = text.indexOf('// `color` (v0.37.5)')
+  assert.ok(start !== -1 && stop > start, 'sort helpers not found')
+  const loaded = new Function(text.slice(start, stop) + '\nreturn { sortPickOf, normalizeSortDraft, sameSortDraft, sortEntryFromDraft }')()
+  const { sortPickOf, normalizeSortDraft, sameSortDraft, sortEntryFromDraft } = loaded
+  assert.deepEqual(sortPickOf({ sort: { by: 'updated', recurse: true } }), { by: 'updated', recurse: true })
+  assert.deepEqual(sortPickOf({ sort: { by: 'manual' } }), { by: 'manual' })
+  assert.equal(sortPickOf({ sort: { by: 'nope' } }), null)
+  assert.equal(sortPickOf({}), null)
+  assert.equal(sortPickOf({ sort: 'updated' }), null)
+  assert.deepEqual(normalizeSortDraft(undefined), { by: '', recurse: false })
+  assert.deepEqual(normalizeSortDraft({ by: 'updated', recurse: true }), { by: 'updated', recurse: true })
+  assert.equal(sortEntryFromDraft({ by: '', recurse: false }), undefined, 'inherit commits as an ABSENT key')
+  assert.deepEqual(sortEntryFromDraft({ by: 'manual', recurse: false }), { by: 'manual' }, 'explicit manual is stored (it overrides an inherited rule)')
+  assert.deepEqual(sortEntryFromDraft({ by: 'updated', recurse: true }), { by: 'updated', recurse: true })
+  assert.equal(sameSortDraft({ by: 'updated', recurse: true }, { by: 'updated', recurse: true }), true)
+  assert.equal(sameSortDraft({ by: 'updated' }, { by: 'manual' }), false)
+  // Dialog: offered for rows that own children, seeded, carried, committed.
+  assert.match(text, /const allowSort = kind === 'folder' \|\| kind === 'pgroup' \|\| kind === 'workspace' \|\| kind === 'sgroup'/)
+  assert.match(text, /allowSort \? E\('div', \{ className: 'bw-field' \}/)
+  assert.match(text, /sort: normalizeSortDraft\(seed && seed\.sort\)/)
+  assert.match(text, /sort: prev\.sort && typeof prev\.sort === 'object' \? prev\.sort : \{ by: '', recurse: false \}/)
+  assert.match(text, /\.\.\.\(allowSort \? \{ sort: sortEntryFromDraft\(draft\.sort\) \} : \{\}\)/)
+  assert.match(text, /sort: \(styleEntry\(customize\.entryKey\) \|\| \{\}\)\.sort \|\| ''/)
+  assert.match(text, /&& \(!allowSort \|\| sameSortDraft\(draft\.sort, fallbackSort\)\)/)
+  // Render threading: own pick wins, recurse-marked ancestor flows down.
+  assert.match(text, /const ownSort = sortPickOf\(styleEntry\('pgroup:' \+ node\.path\)\)/)
+  assert.match(text, /const ownSort = sortPickOf\(styleEntry\('folder:' \+ idPath\)\)/)
+  assert.match(text, /const ownSort = sortPickOf\(styleEntry\('workspace:' \+ workspace\.workspaceId\)\)/)
+  assert.match(text, /const ownSort = sortPickOf\(styleEntry\('sgroup:' \+ key\)\)/)
+  assert.match(text, /const effSort = ownSort \|\| inheritedSort \|\| null/)
+  assert.match(text, /const childSort = effSort && effSort\.recurse \? effSort : null/)
+  assert.match(text, /const ordered = effSort && effSort\.by === 'updated' \? sortKidsByLatest\(kids\) : kids/)
+  assert.match(text, /const ordered = effSort && effSort\.by === 'updated' \? sortKidsByLatest\(entries\) : entries/)
+  assert.match(text, /if \(effSort && effSort\.by === 'updated'\) full = sortSessionsByUpdated\(full\)/)
+  assert.match(text, /const byUpdated = !!\(parentSort && parentSort\.by === 'updated'\)/)
+  assert.match(text, /const inheritedSort = parentSort && parentSort\.recurse \? parentSort : null/)
+  // The timestamp is the latest visible session in the subtree.
+  assert.match(text, /const latestAtOfWorkspaceId = \(workspaceId\) => \{/)
+  assert.match(text, /for \(const row of sessionsOf\(w\)\) if \(row\.updatedAt > max\) max = row\.updatedAt/)
+  assert.match(text, /const latestAtOfFolderNode = \(node\) => \{/)
+  assert.match(text, /const latestAtOfSessionNode = \(node\) => \{/)
+  // i18n: the six new keys exist in every dictionary.
+  for (const key of ['custom.sort', 'custom.sort.inherit', 'custom.sort.manual', 'custom.sort.updated', 'custom.sort.recurse', 'custom.sort.hint']) {
+    const count = (text.match(new RegExp("'" + key.replace(/\./g, '\\.') + "':", 'g')) || []).length
+    assert.equal(count, 21, key + ' must exist in all 21 dictionaries')
+  }
 })
 
 /**
@@ -1293,7 +1353,7 @@ test('issue round: exports fix, icon pick, ungrouped fold, tri-state, quota (v0.
   // workspace — the pruner (searchSessionNode) is gone, a title-matched
   // project no longer shows zero sessions.
   assert.doesNotMatch(text, /const searchSessionNode|searchSessionNode\(/, 'the session pruner must not come back')
-  assert.match(text, /for \(const s of node\.sessions\) out\.push\(renderSessionRow\(s, depth, workspaceId\)\)/)
+  assert.match(text, /for \(const s of sessions\) out\.push\(renderSessionRow\(s, depth, workspaceId, byUpdated\)\)/)
 })
 
 /**
@@ -1329,8 +1389,8 @@ test('listing quota: 5 by default, containers capped, one "more" row', () => {
   // same discipline as the session quota, so 定位当前会话 always finds a row.
   assert.match(text, /const kidHoldsCurrent = \(kid\) => \(kid\.kind === 'folder' \? subHasCurrent\(kid\.item\) : wsHasCurrent\(kid\.item\)\)/)
   assert.match(text, /const kept = keepOf \? keepOf\(entry\) === true : false/)
-  assert.match(text, /capChildren\(key, kids, kidHoldsCurrent\)/)
-  assert.match(text, /capChildren\(limitKey, entries, kidHoldsCurrent\)/)
+  assert.match(text, /capChildren\(key, ordered, kidHoldsCurrent\)/)
+  assert.match(text, /capChildren\(limitKey, ordered, kidHoldsCurrent\)/)
   assert.match(text, /const moreChildrenRow = \(key, depth, hidden\) => E\('button', \{/, 'the more row is a real button')
   assert.match(text, /className: 'bw-row bw-overflow-row'/)
   assert.match(text, /t\('rows\.more', \{ n: hidden \}\)/)
@@ -2552,7 +2612,7 @@ test('project groups: sidebar/picker wiring, menus, drag, dialogs (v0.36.0)', ()
   assert.match(text, /key: 'pg-' \+ idPath/, 'pg rows carry their own React key')
   assert.match(text, /rowStyleOf\('pgroup:' \+ node\.path, inheritedPulse\)/, 'pg styling rides the pgroup namespace')
   assert.match(text, /openCtx\('pgroup', \{ path: node\.path/, 'pg rows open the pgroup ctx menu')
-  assert.match(text, /const renderWorkspaceEntry = \(entry, depth, pulse, allowPg = true, inheritedPulse\)/,
+  assert.match(text, /const renderWorkspaceEntry = \(entry, depth, pulse, allowPg = true, inheritedPulse, inheritedSort\)/,
     'row rendering threads the root-level flag')
   assert.match(text, /\{ \.\.\.workspace, __bwNoPg: true \}/,
     'disk-nested rows must not offer project-group entries')
