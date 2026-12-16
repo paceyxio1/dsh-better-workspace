@@ -3,6 +3,16 @@
 > 倒序排列,新版本条目在最上面。条目格式:`## vX.Y.Z — YYYY-MM-DD` + 类型(feat / fix / docs / chore)+ 要点 + 相关链接。
 > 纪律见 AGENTS.md「变更记录纪律」:发版前先更新本文件并随版本提交;事故复盘、复现与真机验证记录也记在这里。
 
+## v0.39.1 — 2026-12-16
+
+**类型**:fix / Customize 弹窗里被选中的分段按钮文字与底色同色,看不出选中了什么(用户:「这个被选中的颜色和文字颜色一样了,看不出被选中的是什么」)。
+
+- **根因**:DSH 0.3.0-rc.2 把 `--dsw-alias-brand-primary` 与 `--dsw-alias-brand-text` 指向了**同一个中性 token**(浅色 `bluish-1000` = rgb(15,17,21),深色 `bluish-50`)。`.bw-seg-btn-active` 用前者做底、后者做字 ⇒ 浅色主题黑底黑字、深色主题白底白字。旧版 brand-primary 是蓝色、brand-text 是白色,所以以前没问题——又是升级换 token 语义。
+- **修复**:改用官方 Button primary 的配对——底 `--dsw-alias-button-primary-fill`、字 `--dsw-alias-label-primary-foreground`(浅色白字黑底 / 深色黑字白底);hover 仍用 `--dsw-alias-button-primary-hover`。回退链保留旧宿主(蓝底白字)。
+- **同源修复**:`.bw-btn-primary`(官方 Button 原语缺席时的回退主按钮)同一套配对。
+- **影响范围**:所有 `.bw-seg-btn-active` 分段控件(字体粗细 / 阴影 / 描边 / 排序 / 工作区分组 / 会话数 / 行密度等)与设置卡里的同类分段按钮。
+- 冒烟 81 → **82** 全绿,新增一条测试锁死「选中态 = primary-fill 底 + label-primary-foreground 字」且旧的 `brand-text` 配对不得回归。
+
 ## v0.39.0 — 2026-12-15
 
 **类型**:feat / 目录个性化(Customize)新增**排序**设置:可对当前目录下的子目录 / 子会话按「最近更新」或「手动」排序,并可勾选递归(用户:「目录个性化的设置弹窗里面帮忙加一个排序的设置…按照地市内最新对话的最后一次更新时间排序还是手动排序…还可以勾选是否递归」)。

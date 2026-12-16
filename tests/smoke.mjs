@@ -763,6 +763,29 @@ test('customize: per-row sort — helpers, dialog wiring, render threading (v0.3
 })
 
 /**
+ * v0.39.1: DSH 0.3.0-rc.2 re-pointed --dsw-alias-brand-primary and
+ * --dsw-alias-brand-text at the SAME neutral token, so the selected segment
+ * (and the fallback primary button) rendered black-on-black (white-on-white in
+ * dark). The fill/text pair must be the official primary pairing:
+ * button-primary-fill + label-primary-foreground.
+ */
+test('customize: selected segment text contrasts with its fill (v0.39.1)', () => {
+  const text = read('src/client.js')
+  assert.match(
+    text,
+    /\.bw-seg-btn-active\{background:var\(--dsw-alias-button-primary-fill,var\(--dsw-alias-brand-primary,#5b8def\)\);border-color:transparent;color:var\(--dsw-alias-label-primary-foreground,#fff\)\}/,
+    'the active segment pairs the primary fill with the foreground text token',
+  )
+  assert.match(
+    text,
+    /\.bw-btn-primary\{background:var\(--dsw-alias-button-primary-fill,var\(--dsw-alias-brand-primary,#5b8def\)\);border-color:transparent;color:var\(--dsw-alias-label-primary-foreground,#fff\)\}/,
+    'the fallback primary button uses the same contrast pair',
+  )
+  assert.doesNotMatch(text, /color:var\(--dsw-alias-brand-text/, 'the same-token text pairing must not come back')
+  assert.match(text, /\.bw-seg-btn-active:hover\{background:var\(--dsw-alias-button-primary-hover,var\(--dsw-alias-brand-primary,#5b8def\)\);border-color:transparent\}/)
+})
+
+/**
  * Session-row running breathing (v0.37.10): the row already wrapped the
  * official spinner in a drop-shadow pulse, but a halo on the thin ring was
  * invisible on a light theme's white background — users could not find their

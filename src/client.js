@@ -5390,7 +5390,13 @@ window.__ModuleLoader__.load({
       '.bw-seg{display:flex;gap:6px;flex-wrap:wrap}',
       '.bw-seg-btn{height:24px;padding:0 10px;border-radius:var(--dsw-radius-sm,6px);border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.25));background:transparent;color:var(--dsw-alias-label-secondary,#b8b8b8);font-size:12px;cursor:pointer;font-family:inherit}',
       '.bw-seg-btn:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12))}',
-      '.bw-seg-btn-active{background:var(--dsw-alias-brand-primary,#5b8def);border-color:transparent;color:var(--dsw-alias-brand-text,#fff)}',
+      // v0.39.1: the selected segment's text must CONTRAST with its fill. DSH
+      // 0.3.0-rc.2 re-pointed --dsw-alias-brand-primary and --dsw-alias-brand-text
+      // at the SAME neutral token (bluish-1000 light / bluish-50 dark) — the old
+      // pair rendered black-on-black (white-on-white in dark). The official
+      // Button primary pairing is button-primary-fill + label-primary-foreground;
+      // use exactly that (fallbacks keep pre-0.3 hosts blue/white).
+      '.bw-seg-btn-active{background:var(--dsw-alias-button-primary-fill,var(--dsw-alias-brand-primary,#5b8def));border-color:transparent;color:var(--dsw-alias-label-primary-foreground,#fff)}',
       '.bw-seg-btn-active:hover{background:var(--dsw-alias-button-primary-hover,var(--dsw-alias-brand-primary,#5b8def));border-color:transparent}',
       '.bw-icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}',
       '.bw-icon-cell{height:30px;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.25));border-radius:6px;background:transparent;display:grid;place-items:center;color:var(--dsw-alias-label-secondary,#b8b8b8);cursor:pointer;padding:0}',
@@ -5463,7 +5469,9 @@ window.__ModuleLoader__.load({
       '.bw-modal-actions{display:flex;justify-content:flex-end;gap:8px}',
       '.bw-btn{height:28px;padding:0 14px;border-radius:6px;font-size:13px;cursor:pointer;border:1px solid var(--dsw-alias-border-l1,rgba(127,127,127,.25));background:transparent;color:var(--dsw-alias-label-primary,#e6e6e6);font-family:inherit}',
       '.bw-btn:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12))}',
-      '.bw-btn-primary{background:var(--dsw-alias-brand-primary,#5b8def);border-color:transparent;color:var(--dsw-alias-brand-text,#fff)}',
+      // v0.39.1: same contrast fix as .bw-seg-btn-active (this is the fallback
+      // button used only when the host has no official Button primitive).
+      '.bw-btn-primary{background:var(--dsw-alias-button-primary-fill,var(--dsw-alias-brand-primary,#5b8def));border-color:transparent;color:var(--dsw-alias-label-primary-foreground,#fff)}',
       '.bw-btn-primary:hover{background:var(--dsw-alias-button-primary-hover,var(--dsw-alias-brand-primary,#5b8def))}',
       '.bw-btn:disabled{opacity:.5;cursor:default}',
 '.bw-error-text{font-size:13px;color:var(--dsw-alias-state-error-primary,#f85149);word-break:break-all;max-width:380px}',
