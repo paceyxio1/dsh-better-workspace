@@ -1432,6 +1432,29 @@ test('listing quota: 5 by default, containers capped, one "more" row', () => {
 })
 
 /**
+ * v0.39.2: a lifted "more" fold must live for ONE expansion, not the whole
+ * mount (user: 「为什么我收起目录以后再展开没有只显示5条,下面的自动收起」).
+ * Collapsing a container drops its lift so the next expand starts at the quota
+ * again; collapse-all drops every lift.
+ */
+test('listing quota: collapsing a container drops its "more" lift (v0.39.2)', () => {
+  const text = read('src/client.js')
+  assert.match(text, /const clearLift = \(key\) => setLimitLifted\(\(current\) => \{/)
+  assert.match(text, /if \(!current \|\| current\[key\] !== true\) return current/)
+  assert.match(text, /delete next\[key\]/)
+  // Both folder branches (project-group bin + name folder) drop the lift when
+  // they collapse; the lift key is the same 'children:' + idPath the cap reads.
+  assert.equal((text.match(/if \(expanded\) clearLift\('children:' \+ idPath\)/g) || []).length, 2,
+    'both folder branches drop the children lift on collapse')
+  // A workspace's own session list and its disk-sub level drop theirs too.
+  assert.match(text, /if \(open\) \{ clearLift\(workspace\.workspaceId\); clearLift\('sub:' \+ workspace\.workspaceId\) \}/)
+  // Collapse-all drops every lift.
+  assert.match(text, /actions\.collapseAllTree\(\{ expanded, sessionsExpanded, sessionGroups, ungroupedOpen: false, projectRootOpen: false \}\)[\s\S]{0,200}?setLimitLifted\(\{\}\)/)
+  // The lift is still set by the "more" row (unchanged).
+  assert.match(text, /onClick: \(\) => setLimitLifted\(\(current\) => \(\{ \.\.\.current, \[key\]: true \}\)\)/)
+})
+
+/**
  * Group discoverability (v0.15.0): a row could always be grouped by retyping
  * its title, but nothing in the UI said so — no "new group" affordance, and
  * drag-into-group only worked once a group already existed. The header button

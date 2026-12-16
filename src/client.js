@@ -8950,6 +8950,17 @@ window.__ModuleLoader__.load({
       // Component-local on purpose (official sessionLimits precedent): a
       // lifted fold resets when the sidebar unmounts.
       const [limitLifted, setLimitLifted] = React.useState({})
+      // v0.39.2: a lifted "more" fold lives for ONE expansion, not the whole
+      // mount — folding the container again drops its lift so the next expand
+      // starts at the quota again (user: 「收起目录以后再展开没有只显示5条」).
+      // Keys: workspaceId (session list), 'children:' + idPath (folder / pgroup
+      // children), 'sub:' + workspaceId (disk-sub level).
+      const clearLift = (key) => setLimitLifted((current) => {
+        if (!current || current[key] !== true) return current
+        const next = { ...current }
+        delete next[key]
+        return next
+      })
       const [ctx, setCtx] = React.useState(null) // context menu { kind, payload, x, y }
       const [copyNotice, setCopyNotice] = React.useState(null) // { seq, ok } copy-session-id notice
       const [customize, setCustomize] = React.useState(null) // { kind, entryKey, name }
@@ -10316,7 +10327,14 @@ window.__ModuleLoader__.load({
           count,
           sessionsOpen: searching ? true : sessionsOpenOf(workspace.workspaceId),
           currentInside: wsHasCurrent(workspace),
-          onToggle: () => { if (!searching) actions.setSessionsExpanded(workspace.workspaceId, !sessionsOpenOf(workspace.workspaceId)) },
+          onToggle: () => {
+            if (searching) return
+            const open = sessionsOpenOf(workspace.workspaceId)
+            // v0.39.2: collapsing drops the "more" lift for the session list and
+            // the disk-sub level — re-expanding starts at the quota again.
+            if (open) { clearLift(workspace.workspaceId); clearLift('sub:' + workspace.workspaceId) }
+            actions.setSessionsExpanded(workspace.workspaceId, !open)
+          },
           // Starting a session force-expands the workspace row: the user must
           // SEE the new session appear, even if the row was collapsed.
           onStart: () => { actions.setSessionsExpanded(workspace.workspaceId, true); startSession(workspace.workspaceId) },
@@ -10481,7 +10499,13 @@ window.__ModuleLoader__.load({
             node,
             depth,
             expanded,
-            onToggle: () => { if (!searching) actions.setExpanded(idPath, !expanded) },
+            onToggle: () => {
+              if (searching) return
+              // v0.39.2: collapsing drops the "more" lift — re-expanding shows
+              // the quota again instead of the previously lifted full list.
+              if (expanded) clearLift('children:' + idPath)
+              actions.setExpanded(idPath, !expanded)
+            },
             onContextMenu: (e) => openCtx('pgroup', { path: node.path, name: node.name, idPath, count: total, empty: total === 0 }, e),
             dropHalf: pgDropHalf(idPath),
             dropInto: pgDropInto(idPath),
@@ -10518,7 +10542,12 @@ window.__ModuleLoader__.load({
           node,
           depth,
           expanded,
-          onToggle: () => { if (!searching) actions.setExpanded(idPath, !expanded) },
+          onToggle: () => {
+            if (searching) return
+            // v0.39.2: collapsing drops the "more" lift (see the pg branch).
+            if (expanded) clearLift('children:' + idPath)
+            actions.setExpanded(idPath, !expanded)
+          },
           onContextMenu: (e) => openCtx('folder', { path: node.path, name: node.name, idPath, scope: node.scope, empty: countWorkspaces(node) === 0 }, e),
           dropInto: wsDropInto(idPath),
           dragEvents: folderDropEvents(idPath),
@@ -11371,6 +11400,9 @@ window.__ModuleLoader__.load({
         }
         collectLevel(tree)
         actions.collapseAllTree({ expanded, sessionsExpanded, sessionGroups, ungroupedOpen: false, projectRootOpen: false })
+        // v0.39.2: collapse-all also drops every "more" lift — the next expand
+        // of any container starts at the quota again.
+        setLimitLifted({})
       }
 
       // Copy-session-id notice copy: the official 'workspace' dictionary is
